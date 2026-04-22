@@ -1,0 +1,3340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer - The Coding Tycoon</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1e1e2e;
+            --bg-secondary: #181825;
+            --bg-tertiary: #313244;
+            --bg-surface: #45475a;
+            --text-primary: #cdd6f4;
+            --text-secondary: #a6adc8;
+            --text-muted: #6c7086;
+            --accent-blue: #89b4fa;
+            --accent-green: #a6e3a1;
+            --accent-red: #f38ba8;
+            --accent-yellow: #f9e2af;
+            --accent-purple: #cba6f7;
+            --accent-pink: #f5c2e7;
+            --accent-teal: #94e2d5;
+            --accent-orange: #fab387;
+            --border-color: #585b70;
+            --gutter-bg: #11111b;
+            --line-number: #6c7086;
+            --cursor-color: #f5e0dc;
+            --selection-bg: rgba(137, 180, 250, 0.2);
+            --scrollbar-bg: #313244;
+            --scrollbar-thumb: #585b70;
+            --tab-active-bg: #1e1e2e;
+            --tab-inactive-bg: #181825;
+            --sidebar-bg: #11111b;
+            --titlebar-bg: #0d0d17;
+            --statusbar-bg: #181825;
+            --minimap-bg: rgba(30, 30, 46, 0.8);
+            --bracket-1: #f9e2af;
+            --bracket-2: #cba6f7;
+            --bracket-3: #89b4fa;
+            --keyword: #cba6f7;
+            --string: #a6e3a1;
+            --comment: #6c7086;
+            --function: #89b4fa;
+            --variable: #cdd6f4;
+            --number: #fab387;
+            --type: #f9e2af;
+            --operator: #89dceb;
+            --decorator: #f5c2e7;
+            --tag: #f38ba8;
+        }
+
+        /* Theme variations */
+        .theme-monokai {
+            --bg-primary: #272822;
+            --bg-secondary: #1e1f1c;
+            --bg-tertiary: #3e3d32;
+            --text-primary: #f8f8f2;
+            --text-secondary: #cfcfc2;
+            --accent-green: #a6e22e;
+            --accent-red: #f92672;
+            --accent-yellow: #e6db74;
+            --accent-purple: #ae81ff;
+            --accent-blue: #66d9ef;
+            --accent-orange: #fd971f;
+            --keyword: #f92672;
+            --string: #e6db74;
+            --comment: #75715e;
+            --function: #a6e22e;
+            --number: #ae81ff;
+            --type: #66d9ef;
+            --gutter-bg: #1e1f1c;
+            --sidebar-bg: #1e1f1c;
+            --titlebar-bg: #1a1b18;
+            --border-color: #3e3d32;
+        }
+
+        .theme-github-light {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f6f8fa;
+            --bg-tertiary: #e1e4e8;
+            --bg-surface: #d0d7de;
+            --text-primary: #24292e;
+            --text-secondary: #586069;
+            --text-muted: #6a737d;
+            --accent-blue: #0366d6;
+            --accent-green: #22863a;
+            --accent-red: #cb2431;
+            --accent-yellow: #b08800;
+            --accent-purple: #6f42c1;
+            --accent-orange: #e36209;
+            --keyword: #d73a49;
+            --string: #032f62;
+            --comment: #6a737d;
+            --function: #6f42c1;
+            --number: #005cc5;
+            --type: #e36209;
+            --gutter-bg: #fafbfc;
+            --sidebar-bg: #f6f8fa;
+            --titlebar-bg: #f0f0f0;
+            --border-color: #e1e4e8;
+            --line-number: #959da5;
+            --statusbar-bg: #f6f8fa;
+            --cursor-color: #24292e;
+        }
+
+        .theme-dracula {
+            --bg-primary: #282a36;
+            --bg-secondary: #21222c;
+            --bg-tertiary: #44475a;
+            --text-primary: #f8f8f2;
+            --text-secondary: #bfbfbf;
+            --accent-blue: #8be9fd;
+            --accent-green: #50fa7b;
+            --accent-red: #ff5555;
+            --accent-yellow: #f1fa8c;
+            --accent-purple: #bd93f9;
+            --accent-pink: #ff79c6;
+            --accent-orange: #ffb86c;
+            --keyword: #ff79c6;
+            --string: #f1fa8c;
+            --comment: #6272a4;
+            --function: #50fa7b;
+            --number: #bd93f9;
+            --type: #8be9fd;
+            --gutter-bg: #21222c;
+            --sidebar-bg: #21222c;
+            --titlebar-bg: #191a21;
+            --border-color: #44475a;
+        }
+
+        .theme-nord {
+            --bg-primary: #2e3440;
+            --bg-secondary: #272c36;
+            --bg-tertiary: #3b4252;
+            --text-primary: #d8dee9;
+            --text-secondary: #b5bcc9;
+            --accent-blue: #88c0d0;
+            --accent-green: #a3be8c;
+            --accent-red: #bf616a;
+            --accent-yellow: #ebcb8b;
+            --accent-purple: #b48ead;
+            --accent-orange: #d08770;
+            --keyword: #81a1c1;
+            --string: #a3be8c;
+            --comment: #616e88;
+            --function: #88c0d0;
+            --number: #b48ead;
+            --type: #ebcb8b;
+            --gutter-bg: #272c36;
+            --sidebar-bg: #272c36;
+            --titlebar-bg: #222730;
+            --border-color: #3b4252;
+        }
+
+        .theme-solarized {
+            --bg-primary: #002b36;
+            --bg-secondary: #001f27;
+            --bg-tertiary: #073642;
+            --text-primary: #839496;
+            --text-secondary: #657b83;
+            --accent-blue: #268bd2;
+            --accent-green: #859900;
+            --accent-red: #dc322f;
+            --accent-yellow: #b58900;
+            --accent-purple: #6c71c4;
+            --accent-orange: #cb4b16;
+            --accent-teal: #2aa198;
+            --keyword: #859900;
+            --string: #2aa198;
+            --comment: #586e75;
+            --function: #268bd2;
+            --number: #d33682;
+            --type: #b58900;
+            --gutter-bg: #001f27;
+            --sidebar-bg: #001f27;
+            --titlebar-bg: #00151c;
+            --border-color: #073642;
+        }
+
+        .theme-synthwave {
+            --bg-primary: #2b213a;
+            --bg-secondary: #231b30;
+            --bg-tertiary: #3d2f52;
+            --text-primary: #e0d0ff;
+            --text-secondary: #b5a0d8;
+            --accent-blue: #36f9f6;
+            --accent-green: #72f1b8;
+            --accent-red: #fe4450;
+            --accent-yellow: #fede5d;
+            --accent-purple: #f97e72;
+            --accent-pink: #ff7edb;
+            --accent-orange: #ff8b39;
+            --keyword: #fede5d;
+            --string: #ff8b39;
+            --comment: #6c5a8a;
+            --function: #36f9f6;
+            --number: #f97e72;
+            --type: #ff7edb;
+            --gutter-bg: #231b30;
+            --sidebar-bg: #231b30;
+            --titlebar-bg: #1a1425;
+            --border-color: #3d2f52;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loading-screen {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #0d0d17;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #89b4fa, #cba6f7, #f5c2e7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .loading-bar-container {
+            width: min(300px, 80vw);
+            height: 4px;
+            background: #313244;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #89b4fa, #cba6f7);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .loading-text {
+            color: #6c7086;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        /* ===== MAIN GAME CONTAINER ===== */
+        #game-container {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            flex-direction: column;
+        }
+
+        #game-container.active {
+            display: flex;
+        }
+
+        /* ===== TITLE BAR ===== */
+        .title-bar {
+            background: var(--titlebar-bg);
+            height: 32px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .title-bar .window-controls {
+            display: flex;
+            gap: 8px;
+            margin-right: 16px;
+        }
+
+        .window-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #f38ba8; }
+        .dot-yellow { background: #f9e2af; }
+        .dot-green { background: #a6e3a1; }
+
+        .title-bar .title-text {
+            flex: 1;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .title-bar .game-money {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .title-bar .game-money:hover {
+            color: var(--accent-orange);
+        }
+
+        .game-stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+        }
+
+        .stat-item .stat-icon {
+            font-size: 0.85rem;
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-layout {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 48px;
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 0;
+            border-right: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .sidebar-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            border-radius: 6px;
+            margin: 2px 0;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-icon:hover {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .sidebar-icon.active {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .sidebar-icon.active::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        .sidebar-icon .badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--accent-red);
+            color: white;
+            font-size: 0.55rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .sidebar-spacer {
+            flex: 1;
+        }
+
+        /* ===== PANEL (Left panel) ===== */
+        .panel {
+            width: 260px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .panel.active {
+            display: flex;
+        }
+
+        .panel-header {
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .panel-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .panel-content::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 3px;
+        }
+
+        .panel-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        /* ===== CLIENT CARDS ===== */
+        .client-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .client-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        .client-card.active-project {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 10px rgba(166, 227, 161, 0.1);
+        }
+
+        .client-card .client-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .client-card .project-name {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            margin-bottom: 6px;
+        }
+
+        .client-card .project-lang {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .client-card .project-reward {
+            font-size: 0.8rem;
+            color: var(--accent-yellow);
+            font-weight: 700;
+        }
+
+        .client-card .project-difficulty {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .client-card .deadline-bar {
+            height: 3px;
+            background: var(--bg-primary);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .client-card .deadline-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .deadline-safe { background: var(--accent-green); }
+        .deadline-warn { background: var(--accent-yellow); }
+        .deadline-danger { background: var(--accent-red); }
+
+        .client-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .client-card .project-timer {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== EDITOR AREA ===== */
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        /* Tabs */
+        .editor-tabs {
+            display: flex;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            flex-shrink: 0;
+        }
+
+        .editor-tabs::-webkit-scrollbar {
+            height: 0;
+        }
+
+        .editor-tab {
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--tab-inactive-bg);
+            border-right: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.15s;
+            min-width: 0;
+        }
+
+        .editor-tab:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .editor-tab.active {
+            background: var(--tab-active-bg);
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .editor-tab .tab-icon {
+            font-size: 0.85rem;
+        }
+
+        .editor-tab .tab-close {
+            font-size: 0.65rem;
+            opacity: 0;
+            transition: opacity 0.15s;
+            padding: 2px;
+            border-radius: 3px;
+        }
+
+        .editor-tab:hover .tab-close {
+            opacity: 1;
+        }
+
+        .editor-tab .tab-close:hover {
+            background: var(--bg-surface);
+        }
+
+        /* Code editor */
+        .code-editor {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .line-numbers {
+            background: var(--gutter-bg);
+            padding: 16px 8px;
+            text-align: right;
+            color: var(--line-number);
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            user-select: none;
+            flex-shrink: 0;
+            min-width: 40px;
+            overflow: hidden;
+        }
+
+        .code-content {
+            flex: 1;
+            padding: 16px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+            white-space: pre;
+        }
+
+        .code-content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .code-content::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 4px;
+        }
+
+        .code-content::-webkit-scrollbar-track {
+            background: var(--scrollbar-bg);
+        }
+
+        .code-line {
+            min-height: 1.6em;
+            position: relative;
+        }
+
+        .code-line.current-line {
+            background: var(--selection-bg);
+        }
+
+        /* Syntax colors */
+        .syn-keyword { color: var(--keyword); }
+        .syn-string { color: var(--string); }
+        .syn-comment { color: var(--comment); font-style: italic; }
+        .syn-function { color: var(--function); }
+        .syn-number { color: var(--number); }
+        .syn-type { color: var(--type); }
+        .syn-operator { color: var(--operator); }
+        .syn-decorator { color: var(--decorator); }
+        .syn-tag { color: var(--tag); }
+        .syn-variable { color: var(--variable); }
+        .syn-bracket-1 { color: var(--bracket-1); }
+        .syn-bracket-2 { color: var(--bracket-2); }
+        .syn-bracket-3 { color: var(--bracket-3); }
+
+        /* Cursor blinking */
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--cursor-color);
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Typing animation */
+        .typing-char {
+            opacity: 0;
+            animation: typeIn 0.05s forwards;
+        }
+
+        @keyframes typeIn {
+            to { opacity: 1; }
+        }
+
+        /* Progress bar in editor */
+        .coding-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--bg-tertiary);
+        }
+
+        .coding-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transition: width 0.3s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Welcome screen */
+        .welcome-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .welcome-logo {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+
+        .welcome-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .welcome-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .welcome-action:hover {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--accent-blue);
+        }
+
+        .welcome-action .action-icon {
+            font-size: 1.2rem;
+        }
+
+        .welcome-tips {
+            margin-top: 2rem;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            max-width: 500px;
+        }
+
+        .welcome-tips h3 {
+            color: var(--accent-yellow);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .welcome-tips p {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+
+        /* ===== STATUS BAR ===== */
+        .status-bar {
+            height: 24px;
+            background: var(--statusbar-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .status-left, .status-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-left { flex: 1; }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+
+        .status-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-coding { background: var(--accent-green); animation: pulse 2s infinite; }
+        .status-idle { background: var(--accent-yellow); }
+        .status-error { background: var(--accent-red); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===== SHOP PANEL ===== */
+        .shop-section {
+            margin-bottom: 16px;
+        }
+
+        .shop-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            padding: 4px 8px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .shop-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shop-item:hover:not(.owned):not(.locked) {
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        .shop-item.owned {
+            border-color: var(--accent-green);
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .shop-item.locked {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .shop-item .item-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .shop-item .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .shop-item .item-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .shop-item .item-desc {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .shop-item .item-price {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            white-space: nowrap;
+        }
+
+        .shop-item .item-price.affordable {
+            color: var(--accent-green);
+        }
+
+        .shop-item.owned .item-price {
+            color: var(--accent-green);
+        }
+
+        .shop-item .item-price::before {
+            content: '💰 ';
+        }
+
+        .shop-item.owned .item-price::before {
+            content: '✅ ';
+        }
+
+        /* ===== AI AGENT ITEMS ===== */
+        .agent-level {
+            display: flex;
+            gap: 2px;
+            margin-top: 4px;
+        }
+
+        .agent-level .level-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+        }
+
+        .agent-level .level-dot.filled {
+            background: var(--accent-purple);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: min(500px, 95vw);
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 3px;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #1e1e2e;
+            border-color: var(--accent-blue);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-success {
+            background: var(--accent-green);
+            color: #1e1e2e;
+            border-color: var(--accent-green);
+        }
+
+        .btn-danger {
+            background: var(--accent-red);
+            color: white;
+            border-color: var(--accent-red);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-surface);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== NOTIFICATION TOAST ===== */
+        .toast-container {
+            position: fixed;
+            top: 40px;
+            right: 16px;
+            z-index: 9000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+            max-width: min(400px, 90vw);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .toast.success { border-left: 3px solid var(--accent-green); }
+        .toast.error { border-left: 3px solid var(--accent-red); }
+        .toast.info { border-left: 3px solid var(--accent-blue); }
+        .toast.warning { border-left: 3px solid var(--accent-yellow); }
+        .toast.money { border-left: 3px solid var(--accent-yellow); }
+
+        .toast.removing {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .toast-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .toast-message {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+
+        /* ===== UPGRADE EFFECTS ===== */
+        .ai-assistant-indicator {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .ai-bot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.55rem;
+            animation: floatBot 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* ===== ACHIEVEMENT POPUP ===== */
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-tertiary);
+            border: 2px solid var(--accent-yellow);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            z-index: 8000;
+            box-shadow: 0 0 40px rgba(249, 226, 175, 0.2);
+            animation: achievePop 0.5s ease;
+            display: none;
+        }
+
+        .achievement-popup.active {
+            display: block;
+        }
+
+        @keyframes achievePop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .achievement-popup .ach-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-popup .ach-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-popup .ach-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ===== LEVEL/XP BAR ===== */
+        .xp-section {
+            padding: 8px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .xp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .xp-level {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+        }
+
+        .xp-text {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .xp-bar {
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== STATS PANEL ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ===== CODING SPEED BUTTON ===== */
+        .code-button {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--accent-green);
+            background: linear-gradient(135deg, rgba(166,227,161,0.1), rgba(137,180,250,0.1));
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .code-button:hover {
+            background: linear-gradient(135deg, rgba(166,227,161,0.2), rgba(137,180,250,0.2));
+            transform: scale(1.02);
+        }
+
+        .code-button:active {
+            transform: scale(0.98);
+            border-color: var(--accent-blue);
+        }
+
+        .code-button.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* ===== RIGHT PANEL (Terminal) ===== */
+        .right-panel {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            display: none;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .right-panel.active {
+            display: flex;
+        }
+
+        .terminal {
+            flex: 1;
+            background: #0d0d17;
+            padding: 12px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.72rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            color: #a6adc8;
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .terminal::-webkit-scrollbar-thumb {
+            background: #313244;
+            border-radius: 3px;
+        }
+
+        .terminal .term-line {
+            margin-bottom: 2px;
+        }
+
+        .term-prompt { color: var(--accent-green); }
+        .term-success { color: var(--accent-green); }
+        .term-error { color: var(--accent-red); }
+        .term-warning { color: var(--accent-yellow); }
+        .term-info { color: var(--accent-blue); }
+        .term-system { color: var(--accent-purple); }
+
+        /* ===== AUTO-CODE INDICATOR ===== */
+        .auto-code-section {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .auto-code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .auto-code-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-purple);
+        }
+
+        .auto-code-rate {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .auto-code-bots {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .auto-code-bot {
+            font-size: 0.85rem;
+            padding: 2px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 42px;
+            }
+
+            .panel {
+                width: 100%;
+                position: absolute;
+                left: 42px;
+                top: 0;
+                bottom: 0;
+                z-index: 100;
+                max-width: 300px;
+            }
+
+            .right-panel {
+                display: none !important;
+            }
+
+            .title-bar .title-text {
+                display: none;
+            }
+
+            .status-bar {
+                font-size: 0.6rem;
+            }
+
+            .code-content {
+                font-size: 0.7rem;
+            }
+
+            .welcome-logo {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 38px;
+            }
+
+            .sidebar-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+
+            .title-bar {
+                height: 28px;
+                padding: 0 8px;
+            }
+
+            .game-stats-bar {
+                gap: 8px;
+            }
+
+            .stat-item {
+                font-size: 0.65rem;
+            }
+
+            .editor-tab {
+                padding: 4px 10px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .right-panel {
+                width: 320px;
+            }
+
+            .panel {
+                width: 300px;
+            }
+        }
+
+        /* ===== PARTICLE EFFECTS ===== */
+        .money-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            z-index: 9999;
+            animation: floatUp 1.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-60px) scale(0.5); }
+        }
+
+        .code-particle {
+            position: fixed;
+            pointer-events: none;
+            font-family: 'Consolas', monospace;
+            font-size: 0.7rem;
+            z-index: 9999;
+            animation: floatCode 1s ease-out forwards;
+        }
+
+        @keyframes floatCode {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(-40px) rotate(15deg); }
+        }
+
+        /* ===== MINI GAME OVER SCREEN ===== */
+        .level-up-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 7000;
+        }
+
+        .level-up-overlay.active {
+            display: flex;
+        }
+
+        .level-up-content {
+            text-align: center;
+            animation: achievePop 0.5s ease;
+        }
+
+        .level-up-content .level-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .level-up-content .level-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .level-up-content .level-subtitle {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* ===== HOVER TOOLTIPS ===== */
+        .tooltip-wrapper {
+            position: relative;
+        }
+
+        .tooltip-wrapper::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 100;
+            border: 1px solid var(--border-color);
+        }
+
+        .tooltip-wrapper:hover::after {
+            opacity: 1;
+        }
+
+        /* Click feedback */
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(137, 180, 250, 0.3);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* Scrollbar for panel */
+        .panel-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        /* Speed indicator */
+        .speed-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .speed-bar {
+            flex: 1;
+            height: 3px;
+            background: var(--bg-primary);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .speed-fill {
+            height: 100%;
+            background: var(--accent-teal);
+            border-radius: 2px;
+        }
+
+        /* Theme preview */
+        .theme-preview {
+            width: 30px;
+            height: 20px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+        <div class="loading-logo">{ Developer }</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loading-bar"></div>
+        </div>
+        <div class="loading-text" id="loading-text">Initializing IDE...</div>
+    </div>
+
+    <!-- MAIN GAME -->
+    <div id="game-container">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="window-controls">
+                <div class="window-dot dot-red"></div>
+                <div class="window-dot dot-yellow"></div>
+                <div class="window-dot dot-green"></div>
+            </div>
+            <div class="title-text">Developer IDE — The Coding Tycoon</div>
+            <div class="game-stats-bar">
+                <div class="stat-item" id="reputation-display">
+                    <span class="stat-icon">⭐</span>
+                    <span id="reputation-value">0</span>
+                </div>
+                <div class="stat-item game-money" id="money-display" onclick="showMoneyDetails()">
+                    <span class="stat-icon">💰</span>
+                    <span id="money-value">$0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-icon active tooltip-wrapper" data-tooltip="Clients" data-panel="clients" onclick="togglePanel('clients')">
+                    👥
+                    <div class="badge" id="client-badge" style="display:none">0</div>
+                </div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="Shop" data-panel="shop" onclick="togglePanel('shop')">
+                    🛒
+                </div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="Languages" data-panel="languages" onclick="togglePanel('languages')">
+                    📚
+                </div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="AI Agents" data-panel="agents" onclick="togglePanel('agents')">
+                    🤖
+                </div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="Themes" data-panel="themes" onclick="togglePanel('themes')">
+                    🎨
+                </div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="Stats" data-panel="stats" onclick="togglePanel('stats')">
+                    📊
+                </div>
+                <div class="sidebar-spacer"></div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="Terminal" onclick="toggleTerminal()">
+                    ⌨️
+                </div>
+                <div class="sidebar-icon tooltip-wrapper" data-tooltip="Save" onclick="saveGame()">
+                    💾
+                </div>
+            </div>
+
+            <!-- Panels -->
+            <!-- Clients Panel -->
+            <div class="panel active" id="panel-clients">
+                <div class="panel-header">
+                    <span>Clients</span>
+                    <span id="active-clients-count">0 active</span>
+                </div>
+                <div class="panel-content" id="clients-list">
+                    <!-- Client cards will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Shop Panel -->
+            <div class="panel" id="panel-shop">
+                <div class="panel-header">
+                    <span>Upgrade Shop</span>
+                    <span>💰 <span id="shop-money">$0</span></span>
+                </div>
+                <div class="panel-content" id="shop-content">
+                    <!-- Shop items -->
+                </div>
+            </div>
+
+            <!-- Languages Panel -->
+            <div class="panel" id="panel-languages">
+                <div class="panel-header">
+                    <span>Programming Languages</span>
+                </div>
+                <div class="panel-content" id="languages-content">
+                    <!-- Language items -->
+                </div>
+            </div>
+
+            <!-- AI Agents Panel -->
+            <div class="panel" id="panel-agents">
+                <div class="panel-header">
+                    <span>AI Agents</span>
+                </div>
+                <div class="panel-content" id="agents-content">
+                    <!-- Agent items -->
+                </div>
+            </div>
+
+            <!-- Themes Panel -->
+            <div class="panel" id="panel-themes">
+                <div class="panel-header">
+                    <span>IDE Themes</span>
+                </div>
+                <div class="panel-content" id="themes-content">
+                    <!-- Theme items -->
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="panel" id="panel-stats">
+                <div class="panel-header">
+                    <span>Developer Stats</span>
+                </div>
+                <div class="panel-content" id="stats-content">
+                    <!-- Stats -->
+                </div>
+            </div>
+
+            <!-- Editor Area -->
+            <div class="editor-area">
+                <div class="editor-tabs" id="editor-tabs">
+                    <!-- Tabs -->
+                </div>
+
+                <div class="code-editor" id="code-editor">
+                    <!-- Welcome screen shown by default -->
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="welcome-logo">{ Developer }</div>
+                        <div class="welcome-subtitle">Start your coding career! Accept client projects, write code, earn money, and upgrade your development setup.</div>
+                        <div class="welcome-actions">
+                            <div class="welcome-action" onclick="togglePanel('clients')">
+                                <span class="action-icon">👥</span>
+                                <span>View Clients</span>
+                            </div>
+                            <div class="welcome-action" onclick="togglePanel('shop')">
+                                <span class="action-icon">🛒</span>
+                                <span>Open Shop</span>
+                            </div>
+                        </div>
+                        <div class="welcome-tips">
+                            <h3>💡 Getting Started</h3>
+                            <p>1. Click 👥 to see available client projects<br>
+                            2. Accept a project to start coding<br>
+                            3. Click "Write Code" or let AI agents auto-code<br>
+                            4. Deliver completed projects for 💰<br>
+                            5. Buy upgrades, themes, and new languages!</p>
+                        </div>
+                    </div>
+
+                    <!-- Active code view (hidden initially) -->
+                    <div id="active-code-view" style="display:none; width:100%; display:none; flex-direction:column;">
+                        <div style="display:flex; flex:1; overflow:hidden;">
+                            <div class="line-numbers" id="line-numbers"></div>
+                            <div class="code-content" id="code-content"></div>
+                        </div>
+                        <div class="coding-progress">
+                            <div class="coding-progress-fill" id="coding-progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code button area -->
+                <div id="code-action-area" style="padding: 8px 16px; background: var(--bg-secondary); border-top: 1px solid var(--border-color); display:none;">
+                    <button class="code-button" id="code-button" onclick="writeCode()">
+                        ⌨️ Write Code
+                    </button>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div style="font-size:0.7rem; color:var(--text-muted);">
+                            Progress: <span id="progress-text">0%</span>
+                        </div>
+                        <div style="font-size:0.7rem; color:var(--text-muted);">
+                            Lines: <span id="lines-text">0</span> / <span id="total-lines-text">0</span>
+                        </div>
+                    </div>
+                    <div id="auto-code-display" style="margin-top: 8px; display: none;"></div>
+                    <div style="margin-top:8px; display:flex; gap:8px;">
+                        <button class="btn btn-success" id="deliver-btn" onclick="deliverProject()" style="display:none; flex:1;">
+                            📦 Deliver Build
+                        </button>
+                        <button class="btn btn-danger" id="abandon-btn" onclick="abandonProject()" style="flex:1; font-size:0.7rem;">
+                            ❌ Abandon
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel (Terminal) -->
+            <div class="right-panel" id="right-panel">
+                <div class="panel-header">
+                    <span>Terminal</span>
+                    <span style="cursor:pointer;" onclick="toggleTerminal()">✕</span>
+                </div>
+                <div class="terminal" id="terminal"></div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <div class="status-item">
+                    <div class="status-indicator status-idle" id="status-indicator"></div>
+                    <span id="status-text">Ready</span>
+                </div>
+                <div class="status-item" id="current-lang-display">
+                    <span>JavaScript</span>
+                </div>
+            </div>
+            <div class="status-right">
+                <div class="status-item">
+                    <span>Lvl <span id="status-level">1</span></span>
+                </div>
+                <div class="status-item">
+                    <span>Speed: <span id="speed-display">1x</span></span>
+                </div>
+                <div class="status-item">
+                    <span id="auto-code-speed">Auto: 0/s</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Achievement Popup -->
+    <div class="achievement-popup" id="achievement-popup">
+        <div class="ach-icon" id="ach-icon">🏆</div>
+        <div class="ach-title" id="ach-title">Achievement Unlocked!</div>
+        <div class="ach-desc" id="ach-desc"></div>
+    </div>
+
+    <!-- Level Up Overlay -->
+    <div class="level-up-overlay" id="level-up-overlay" onclick="this.classList.remove('active')">
+        <div class="level-up-content">
+            <div class="level-icon">🎉</div>
+            <div class="level-text" id="level-up-text">Level Up!</div>
+            <div class="level-subtitle" id="level-up-subtitle">You are now Level 2</div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">Title</div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+            </div>
+            <div class="modal-footer" id="modal-footer">
+            </div>
+        </div>
+    </div>
+
+<script>
+// ============================================================
+// GAME STATE
+// ============================================================
+const GameState = {
+    money: 0,
+    totalEarned: 0,
+    reputation: 0,
+    level: 1,
+    xp: 0,
+    xpToNext: 100,
+    projectsCompleted: 0,
+    projectsFailed: 0,
+    totalLinesWritten: 0,
+    codingSpeed: 1,
+    autoCodePerSecond: 0,
+    currentProject: null,
+    activeTab: null,
+    ownedLanguages: ['javascript'],
+    ownedThemes: ['catppuccin'],
+    currentTheme: 'catppuccin',
+    ownedUpgrades: [],
+    ownedAgents: [],
+    achievements: [],
+    clientRefreshTimer: 0,
+    availableClients: [],
+    terminalOpen: false,
+    terminalLines: [],
+    activePanel: 'clients'
+};
+
+// ============================================================
+// GAME DATA
+// ============================================================
+
+const LANGUAGES = [
+    { id: 'javascript', name: 'JavaScript', icon: '🟨', price: 0, unlockLevel: 1, color: '#f7df1e' },
+    { id: 'python', name: 'Python', icon: '🐍', price: 500, unlockLevel: 2, color: '#3776ab' },
+    { id: 'html_css', name: 'HTML/CSS', icon: '🌐', price: 300, unlockLevel: 1, color: '#e34c26' },
+    { id: 'typescript', name: 'TypeScript', icon: '🔷', price: 1500, unlockLevel: 4, color: '#3178c6' },
+    { id: 'java', name: 'Java', icon: '☕', price: 2000, unlockLevel: 5, color: '#b07219' },
+    { id: 'csharp', name: 'C#', icon: '🟪', price: 2500, unlockLevel: 6, color: '#239120' },
+    { id: 'rust', name: 'Rust', icon: '🦀', price: 5000, unlockLevel: 8, color: '#dea584' },
+    { id: 'go', name: 'Go', icon: '🐹', price: 4000, unlockLevel: 7, color: '#00add8' },
+    { id: 'swift', name: 'Swift', icon: '🍎', price: 6000, unlockLevel: 9, color: '#fa7343' },
+    { id: 'kotlin', name: 'Kotlin', icon: '🟣', price: 3500, unlockLevel: 6, color: '#7f52ff' },
+    { id: 'ruby', name: 'Ruby', icon: '💎', price: 3000, unlockLevel: 5, color: '#cc342d' },
+    { id: 'cpp', name: 'C++', icon: '⚡', price: 8000, unlockLevel: 10, color: '#00599c' },
+];
+
+const THEMES = [
+    { id: 'catppuccin', name: 'Catppuccin Mocha', class: '', price: 0, preview: ['#1e1e2e','#89b4fa','#cba6f7'] },
+    { id: 'monokai', name: 'Monokai', class: 'theme-monokai', price: 200, preview: ['#272822','#a6e22e','#f92672'] },
+    { id: 'dracula', name: 'Dracula', class: 'theme-dracula', price: 500, preview: ['#282a36','#50fa7b','#ff79c6'] },
+    { id: 'github-light', name: 'GitHub Light', class: 'theme-github-light', price: 800, preview: ['#ffffff','#0366d6','#d73a49'] },
+    { id: 'nord', name: 'Nord', class: 'theme-nord', price: 1000, preview: ['#2e3440','#88c0d0','#81a1c1'] },
+    { id: 'solarized', name: 'Solarized Dark', class: 'theme-solarized', price: 1500, preview: ['#002b36','#268bd2','#859900'] },
+    { id: 'synthwave', name: 'Synthwave \'84', class: 'theme-synthwave', price: 3000, preview: ['#2b213a','#36f9f6','#ff7edb'] },
+];
+
+const AI_AGENTS = [
+    { id: 'copilot_basic', name: 'Code Copilot', icon: '🤖', desc: 'Auto-writes 1 line/sec', autoRate: 1, price: 1000, unlockLevel: 3 },
+    { id: 'copilot_pro', name: 'Copilot Pro', icon: '🧠', desc: 'Auto-writes 3 lines/sec', autoRate: 3, price: 5000, unlockLevel: 5 },
+    { id: 'debugger_ai', name: 'AI Debugger', icon: '🔍', desc: 'Auto-writes 2 lines/sec, +10% speed', autoRate: 2, speedBonus: 0.1, price: 3000, unlockLevel: 4 },
+    { id: 'architect_ai', name: 'AI Architect', icon: '🏗️', desc: 'Auto-writes 5 lines/sec', autoRate: 5, price: 10000, unlockLevel: 7 },
+    { id: 'senior_dev', name: 'Senior AI Dev', icon: '👨‍💻', desc: 'Auto-writes 8 lines/sec, +20% speed', autoRate: 8, speedBonus: 0.2, price: 25000, unlockLevel: 9 },
+    { id: 'quantum_ai', name: 'Quantum AI', icon: '⚛️', desc: 'Auto-writes 15 lines/sec', autoRate: 15, price: 50000, unlockLevel: 12 },
+];
+
+const UPGRADES = [
+    { id: 'mechanical_kb', name: 'Mechanical Keyboard', icon: '⌨️', desc: '+50% coding speed', speedMult: 1.5, price: 500, unlockLevel: 1 },
+    { id: 'dual_monitor', name: 'Dual Monitors', icon: '🖥️', desc: '+100% coding speed', speedMult: 2.0, price: 2000, unlockLevel: 3 },
+    { id: 'ergonomic_chair', name: 'Ergonomic Chair', icon: '🪑', desc: '+25% coding speed', speedMult: 1.25, price: 1000, unlockLevel: 2 },
+    { id: 'coffee_machine', name: 'Coffee Machine', icon: '☕', desc: '+30% coding speed', speedMult: 1.3, price: 800, unlockLevel: 2 },
+    { id: 'ultra_monitor', name: 'Ultrawide Monitor', icon: '📺', desc: '+150% coding speed', speedMult: 2.5, price: 5000, unlockLevel: 5 },
+    { id: 'ssd_nvme', name: 'NVMe SSD', icon: '💿', desc: '+75% coding speed', speedMult: 1.75, price: 3000, unlockLevel: 4 },
+    { id: 'ram_upgrade', name: '64GB RAM', icon: '🧮', desc: '+200% coding speed', speedMult: 3.0, price: 8000, unlockLevel: 7 },
+    { id: 'fiber_internet', name: 'Fiber Internet', icon: '🌐', desc: '+40% coding speed', speedMult: 1.4, price: 1500, unlockLevel: 3 },
+    { id: 'standing_desk', name: 'Standing Desk', icon: '🪵', desc: '+20% coding speed', speedMult: 1.2, price: 2500, unlockLevel: 4 },
+    { id: 'server_rack', name: 'Home Server', icon: '🖧', desc: '+300% coding speed', speedMult: 4.0, price: 20000, unlockLevel: 10 },
+];
+
+const ACHIEVEMENTS = [
+    { id: 'first_project', name: 'Hello World', icon: '👶', desc: 'Complete your first project', check: () => GameState.projectsCompleted >= 1 },
+    { id: 'five_projects', name: 'Getting Started', icon: '🚀', desc: 'Complete 5 projects', check: () => GameState.projectsCompleted >= 5 },
+    { id: 'ten_projects', name: 'Code Machine', icon: '⚙️', desc: 'Complete 10 projects', check: () => GameState.projectsCompleted >= 10 },
+    { id: 'fifty_projects', name: 'Code Legend', icon: '🏆', desc: 'Complete 50 projects', check: () => GameState.projectsCompleted >= 50 },
+    { id: 'first_1000', name: 'First Grand', icon: '💰', desc: 'Earn $1,000 total', check: () => GameState.totalEarned >= 1000 },
+    { id: 'first_10000', name: 'Big Earner', icon: '💎', desc: 'Earn $10,000 total', check: () => GameState.totalEarned >= 10000 },
+    { id: 'first_100000', name: 'Wealthy Dev', icon: '🤑', desc: 'Earn $100,000 total', check: () => GameState.totalEarned >= 100000 },
+    { id: 'level_5', name: 'Junior Dev', icon: '📗', desc: 'Reach Level 5', check: () => GameState.level >= 5 },
+    { id: 'level_10', name: 'Senior Dev', icon: '📘', desc: 'Reach Level 10', check: () => GameState.level >= 10 },
+    { id: 'level_20', name: 'Tech Lead', icon: '📕', desc: 'Reach Level 20', check: () => GameState.level >= 20 },
+    { id: 'first_agent', name: 'AI Friend', icon: '🤖', desc: 'Buy your first AI agent', check: () => GameState.ownedAgents.length >= 1 },
+    { id: 'polyglot', name: 'Polyglot', icon: '🌍', desc: 'Own 5 programming languages', check: () => GameState.ownedLanguages.length >= 5 },
+    { id: 'fashionista', name: 'Theme Collector', icon: '🎨', desc: 'Own 4 IDE themes', check: () => GameState.ownedThemes.length >= 4 },
+    { id: 'lines_1000', name: 'Keyboard Warrior', icon: '⌨️', desc: 'Write 1,000 lines total', check: () => GameState.totalLinesWritten >= 1000 },
+    { id: 'lines_10000', name: 'Code Marathon', icon: '🏃', desc: 'Write 10,000 lines total', check: () => GameState.totalLinesWritten >= 10000 },
+];
+
+const CLIENT_NAMES = [
+    'TechCorp', 'StartupXYZ', 'MegaSoft', 'InnoVate Inc', 'DataFlow',
+    'CloudNine', 'AppWorks', 'DevStudio', 'ByteForge', 'CodeCraft',
+    'PixelPerfect', 'WebWizards', 'AlgoRhythm', 'NeuralNet Co', 'CyberSphere',
+    'QuantumLeap', 'BitBridge', 'StackOverflow Inc', 'GitGurus', 'DockerDev',
+    'Lambda Labs', 'RESTful Co', 'GraphQL Gang', 'Kubernetes Corp', 'Terraform Ltd'
+];
+
+const CLIENT_AVATARS = ['👨‍💼','👩‍💼','🧑‍💼','👨‍💻','👩‍💻','🧑‍💻','👔','👩‍🔬','👨‍🔬','🧑‍🏫'];
+
+const PROJECT_NAMES = {
+    javascript: ['Landing Page', 'React Dashboard', 'Node API', 'Chrome Extension', 'Chat App', 'Todo App', 'E-commerce Frontend', 'Weather Widget', 'Portfolio Site', 'Blog Engine'],
+    python: ['Data Pipeline', 'ML Model', 'Flask API', 'Web Scraper', 'Discord Bot', 'Automation Script', 'Django Website', 'Data Analysis', 'Image Processor', 'CLI Tool'],
+    html_css: ['Static Website', 'Email Template', 'CSS Animation', 'Responsive Layout', 'Landing Page', 'Portfolio', 'Restaurant Menu', 'Product Page', 'Newsletter', 'Card Layout'],
+    typescript: ['Angular App', 'Type-safe API', 'React TS App', 'GraphQL Server', 'NestJS Backend', 'Deno Service', 'Type Library', 'CLI Toolkit', 'SDK Package', 'Testing Suite'],
+    java: ['Spring Boot API', 'Android App', 'Microservice', 'Desktop App', 'REST Service', 'Batch Processor', 'Maven Plugin', 'Game Engine', 'Database ORM', 'Queue Worker'],
+    csharp: ['.NET API', 'Unity Game', 'WPF App', 'Blazor Site', 'Azure Function', 'Windows Service', 'MAUI App', 'SignalR Chat', 'EF Migration', 'Razor Pages'],
+    rust: ['System Tool', 'Web Server', 'CLI App', 'WASM Module', 'Database Driver', 'Crypto Library', 'Parser', 'Network Tool', 'Embedded System', 'Compiler Plugin'],
+    go: ['Microservice', 'CLI Tool', 'Web Server', 'gRPC Service', 'Docker Plugin', 'Monitoring Agent', 'Proxy Server', 'File Processor', 'K8s Operator', 'ETL Pipeline'],
+    swift: ['iOS App', 'SwiftUI Widget', 'macOS App', 'watchOS App', 'AR Experience', 'Health Tracker', 'Camera App', 'Music Player', 'Map App', 'Social App'],
+    kotlin: ['Android App', 'Ktor Backend', 'Compose UI', 'Multiplatform Lib', 'Gradle Plugin', 'Spring Kotlin API', 'Coroutine Service', 'KMM App', 'Test Framework', 'Data SDK'],
+    ruby: ['Rails App', 'REST API', 'Gem Library', 'Sinatra App', 'Rake Task', 'Sidekiq Worker', 'Admin Panel', 'Blog Platform', 'DevOps Script', 'Auth Service'],
+    cpp: ['Game Engine', 'System Driver', 'Rendering Engine', 'Physics Sim', 'Compiler', 'Embedded Firmware', 'Audio Processor', 'Network Stack', 'ML Framework', 'Database Core']
+};
+
+// Code templates for different languages
+const CODE_TEMPLATES = {
+    javascript: [
+        `<span class="syn-comment">// Initialize application module</span>`,
+        `<span class="syn-keyword">const</span> <span class="syn-variable">app</span> <span class="syn-operator">=</span> <span class="syn-function">require</span><span class="syn-bracket-1">(</span><span class="syn-string">'express'</span><span class="syn-bracket-1">)</span><span class="syn-operator">();</span>`,
+        `<span class="syn-keyword">const</span> <span class="syn-variable">PORT</span> <span class="syn-operator">=</span> <span class="syn-number">3000</span>;`,
+        ``,
+        `<span class="syn-comment">// Database configuration</span>`,
+        `<span class="syn-keyword">const</span> <span class="syn-variable">db</span> <span class="syn-operator">=</span> <span class="syn-function">require</span><span class="syn-bracket-1">(</span><span class="syn-string">'./config/database'</span><span class="syn-bracket-1">)</span>;`,
+        `<span class="syn-keyword">const</span> <span class="syn-bracket-1">{</span> <span class="syn-variable">authenticate</span> <span class="syn-bracket-1">}</span> <span class="syn-operator">=</span> <span class="syn-function">require</span><span class="syn-bracket-1">(</span><span class="syn-string">'./middleware/auth'</span><span class="syn-bracket-1">)</span>;`,
+        ``,
+        `<span class="syn-variable">app</span>.<span class="syn-function">use</span><span class="syn-bracket-1">(</span><span class="syn-variable">express</span>.<span class="syn-function">json</span><span class="syn-bracket-2">(</span><span class="syn-bracket-2">)</span><span class="syn-bracket-1">)</span>;`,
+        `<span class="syn-variable">app</span>.<span class="syn-function">use</span><span class="syn-bracket-1">(</span><span class="syn-variable">express</span>.<span class="syn-function">cors</span><span class="syn-bracket-2">(</span><span class="syn-bracket-2">)</span><span class="syn-bracket-1">)</span>;`,
+        ``,
+        `<span class="syn-comment">// API Routes</span>`,
+        `<span class="syn-variable">app</span>.<span class="syn-function">get</span><span class="syn-bracket-1">(</span><span class="syn-string">'/api/data'</span>, <span class="syn-keyword">async</span> <span class="syn-bracket-2">(</span><span class="syn-variable">req</span>, <span class="syn-variable">res</span><span class="syn-bracket-2">)</span> <span class="syn-operator">=></span> <span class="syn-bracket-2">{</span>`,
+        `  <span class="syn-keyword">try</span> <span class="syn-bracket-3">{</span>`,
+        `    <span class="syn-keyword">const</span> <span class="syn-variable">data</span> <span class="syn-operator">=</span> <span class="syn-keyword">await</span> <span class="syn-variable">db</span>.<span class="syn-function">findAll</span><span class="syn-bracket-1">(</span><span class="syn-bracket-1">)</span>;`,
+        `    <span class="syn-variable">res</span>.<span class="syn-function">json</span><span class="syn-bracket-1">(</span><span class="syn-bracket-2">{</span> <span class="syn-variable">success</span>: <span class="syn-keyword">true</span>, <span class="syn-variable">data</span> <span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+        `  <span class="syn-bracket-3">}</span> <span class="syn-keyword">catch</span> <span class="syn-bracket-3">(</span><span class="syn-variable">err</span><span class="syn-bracket-3">)</span> <span class="syn-bracket-3">{</span>`,
+        `    <span class="syn-variable">res</span>.<span class="syn-function">status</span><span class="syn-bracket-1">(</span><span class="syn-number">500</span><span class="syn-bracket-1">)</span>.<span class="syn-function">json</span><span class="syn-bracket-1">(</span><span class="syn-bracket-2">{</span> <span class="syn-variable">error</span>: <span class="syn-variable">err</span>.<span class="syn-variable">message</span> <span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+        `  <span class="syn-bracket-3">}</span>`,
+        `<span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+        ``,
+        `<span class="syn-variable">app</span>.<span class="syn-function">post</span><span class="syn-bracket-1">(</span><span class="syn-string">'/api/create'</span>, <span class="syn-variable">authenticate</span>, <span class="syn-keyword">async</span> <span class="syn-bracket-2">(</span><span class="syn-variable">req</span>, <span class="syn-variable">res</span><span class="syn-bracket-2">)</span> <span class="syn-operator">=></span> <span class="syn-bracket-2">{</span>`,
+        `  <span class="syn-keyword">const</span> <span class="syn-bracket-3">{</span> <span class="syn-variable">name</span>, <span class="syn-variable">value</span> <span class="syn-bracket-3">}</span> <span class="syn-operator">=</span> <span class="syn-variable">req</span>.<span class="syn-variable">body</span>;`,
+        `  <span class="syn-keyword">const</span> <span class="syn-variable">result</span> <span class="syn-operator">=</span> <span class="syn-keyword">await</span> <span class="syn-variable">db</span>.<span class="syn-function">create</span><span class="syn-bracket-1">(</span><span class="syn-bracket-2">{</span> <span class="syn-variable">name</span>, <span class="syn-variable">value</span> <span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+        `  <span class="syn-variable">res</span>.<span class="syn-function">status</span><span class="syn-bracket-1">(</span><span class="syn-number">201</span><span class="syn-bracket-1">)</span>.<span class="syn-function">json</span><span class="syn-bracket-1">(</span><span class="syn-variable">result</span><span class="syn-bracket-1">)</span>;`,
+        `<span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+        ``,
+        `<span class="syn-comment">// Start server</span>`,
+        `<span class="syn-variable">app</span>.<span class="syn-function">listen</span><span class="syn-bracket-1">(</span><span class="syn-variable">PORT</span>, <span class="syn-bracket-2">(</span><span class="syn-bracket-2">)</span> <span class="syn-operator">=></span> <span class="syn-bracket-2">{</span>`,
+        `  <span class="syn-variable">console</span>.<span class="syn-function">log</span><span class="syn-bracket-3">(</span><span class="syn-string">\`Server running on port \${PORT}\`</span><span class="syn-bracket-3">)</span>;`,
+        `<span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+    ],
+    python: [
+        `<span class="syn-comment"># Data processing pipeline</span>`,
+        `<span class="syn-keyword">import</span> <span class="syn-variable">pandas</span> <span class="syn-keyword">as</span> <span class="syn-variable">pd</span>`,
+        `<span class="syn-keyword">from</span> <span class="syn-variable">sklearn.model_selection</span> <span class="syn-keyword">import</span> <span class="syn-variable">train_test_split</span>`,
+        `<span class="syn-keyword">from</span> <span class="syn-variable">typing</span> <span class="syn-keyword">import</span> <span class="syn-type">List</span>, <span class="syn-type">Dict</span>`,
+        ``,
+        `<span class="syn-keyword">class</span> <span class="syn-type">DataProcessor</span>:`,
+        `    <span class="syn-keyword">def</span> <span class="syn-function">__init__</span><span class="syn-bracket-1">(</span><span class="syn-variable">self</span>, <span class="syn-variable">config</span>: <span class="syn-type">Dict</span><span class="syn-bracket-1">)</span>:`,
+        `        <span class="syn-variable">self</span>.<span class="syn-variable">config</span> = <span class="syn-variable">config</span>`,
+        `        <span class="syn-variable">self</span>.<span class="syn-variable">data</span> = <span class="syn-keyword">None</span>`,
+        ``,
+        `    <span class="syn-keyword">def</span> <span class="syn-function">load_data</span><span class="syn-bracket-1">(</span><span class="syn-variable">self</span>, <span class="syn-variable">path</span>: <span class="syn-type">str</span><span class="syn-bracket-1">)</span> -> <span class="syn-variable">pd</span>.<span class="syn-type">DataFrame</span>:`,
+        `        <span class="syn-string">"""Load dataset from file"""</span>`,
+        `        <span class="syn-variable">self</span>.<span class="syn-variable">data</span> = <span class="syn-variable">pd</span>.<span class="syn-function">read_csv</span><span class="syn-bracket-1">(</span><span class="syn-variable">path</span><span class="syn-bracket-1">)</span>`,
+        `        <span class="syn-keyword">return</span> <span class="syn-variable">self</span>.<span class="syn-variable">data</span>`,
+        ``,
+        `    <span class="syn-keyword">def</span> <span class="syn-function">transform</span><span class="syn-bracket-1">(</span><span class="syn-variable">self</span><span class="syn-bracket-1">)</span> -> <span class="syn-keyword">None</span>:`,
+        `        <span class="syn-keyword">for</span> <span class="syn-variable">col</span> <span class="syn-keyword">in</span> <span class="syn-variable">self</span>.<span class="syn-variable">config</span><span class="syn-bracket-1">[</span><span class="syn-string">'columns'</span><span class="syn-bracket-1">]</span>:`,
+        `            <span class="syn-variable">self</span>.<span class="syn-variable">data</span><span class="syn-bracket-1">[</span><span class="syn-variable">col</span><span class="syn-bracket-1">]</span> = <span class="syn-variable">self</span>.<span class="syn-variable">data</span><span class="syn-bracket-1">[</span><span class="syn-variable">col</span><span class="syn-bracket-1">]</span>.<span class="syn-function">fillna</span><span class="syn-bracket-2">(</span><span class="syn-number">0</span><span class="syn-bracket-2">)</span>`,
+        ``,
+        `<span class="syn-keyword">if</span> <span class="syn-variable">__name__</span> == <span class="syn-string">'__main__'</span>:`,
+        `    <span class="syn-variable">processor</span> = <span class="syn-type">DataProcessor</span><span class="syn-bracket-1">(</span><span class="syn-bracket-2">{</span><span class="syn-string">'columns'</span>: <span class="syn-bracket-3">[</span><span class="syn-string">'age'</span>, <span class="syn-string">'score'</span><span class="syn-bracket-3">]</span><span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>`,
+        `    <span class="syn-variable">processor</span>.<span class="syn-function">load_data</span><span class="syn-bracket-1">(</span><span class="syn-string">'data.csv'</span><span class="syn-bracket-1">)</span>`,
+        `    <span class="syn-variable">processor</span>.<span class="syn-function">transform</span><span class="syn-bracket-1">(</span><span class="syn-bracket-1">)</span>`,
+    ],
+    default: [
+        `<span class="syn-comment">// Project initialization</span>`,
+        `<span class="syn-keyword">import</span> <span class="syn-bracket-1">{</span> <span class="syn-variable">config</span> <span class="syn-bracket-1">}</span> <span class="syn-keyword">from</span> <span class="syn-string">'./config'</span>;`,
+        `<span class="syn-keyword">import</span> <span class="syn-bracket-1">{</span> <span class="syn-variable">logger</span> <span class="syn-bracket-1">}</span> <span class="syn-keyword">from</span> <span class="syn-string">'./utils/logger'</span>;`,
+        ``,
+        `<span class="syn-comment">// Main module setup</span>`,
+        `<span class="syn-keyword">const</span> <span class="syn-function">initialize</span> <span class="syn-operator">=</span> <span class="syn-keyword">async</span> <span class="syn-bracket-1">(</span><span class="syn-bracket-1">)</span> <span class="syn-operator">=></span> <span class="syn-bracket-1">{</span>`,
+        `  <span class="syn-variable">logger</span>.<span class="syn-function">info</span><span class="syn-bracket-2">(</span><span class="syn-string">'Starting application...'</span><span class="syn-bracket-2">)</span>;`,
+        `  <span class="syn-keyword">const</span> <span class="syn-variable">connection</span> <span class="syn-operator">=</span> <span class="syn-keyword">await</span> <span class="syn-function">connect</span><span class="syn-bracket-2">(</span><span class="syn-variable">config</span>.<span class="syn-variable">dbUrl</span><span class="syn-bracket-2">)</span>;`,
+        `  <span class="syn-keyword">return</span> <span class="syn-variable">connection</span>;`,
+        `<span class="syn-bracket-1">}</span>;`,
+        ``,
+        `<span class="syn-function">initialize</span><span class="syn-bracket-1">(</span><span class="syn-bracket-1">)</span>.<span class="syn-function">then</span><span class="syn-bracket-1">(</span><span class="syn-bracket-2">(</span><span class="syn-bracket-2">)</span> <span class="syn-operator">=></span> <span class="syn-bracket-2">{</span>`,
+        `  <span class="syn-variable">console</span>.<span class="syn-function">log</span><span class="syn-bracket-3">(</span><span class="syn-string">'Ready!'</span><span class="syn-bracket-3">)</span>;`,
+        `<span class="syn-bracket-2">}</span><span class="syn-bracket-1">)</span>;`,
+    ]
+};
+
+// ============================================================
+// UTILITY FUNCTIONS
+// ============================================================
+
+function formatMoney(amount) {
+    if (amount >= 1000000) return '$' + (amount / 1000000).toFixed(1) + 'M';
+    if (amount >= 1000) return '$' + (amount / 1000).toFixed(1) + 'K';
+    return '$' + Math.floor(amount);
+}
+
+function randomChoice(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+// ============================================================
+// TOAST NOTIFICATIONS
+// ============================================================
+
+function showToast(title, message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️', money: '💰' };
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <span class="toast-icon">${icons[type] || 'ℹ️'}</span>
+        <div class="toast-content">
+            <div class="toast-title">${title}</div>
+            <div class="toast-message">${message}</div>
+        </div>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add('removing');
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+
+// ============================================================
+// TERMINAL
+// ============================================================
+
+function termLog(text, type = '') {
+    GameState.terminalLines.push({ text, type });
+    if (GameState.terminalLines.length > 200) {
+        GameState.terminalLines.shift();
+    }
+    updateTerminal();
+}
+
+function updateTerminal() {
+    const terminal = document.getElementById('terminal');
+    if (!terminal) return;
+
+    const html = GameState.terminalLines.map(line =>
+        `<div class="term-line ${line.type ? 'term-' + line.type : ''}">${line.text}</div>`
+    ).join('');
+    terminal.innerHTML = html;
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+function toggleTerminal() {
+    const panel = document.getElementById('right-panel');
+    GameState.terminalOpen = !GameState.terminalOpen;
+    if (GameState.terminalOpen) {
+        panel.classList.add('active');
+        if (GameState.terminalLines.length === 0) {
+            termLog('<span class="term-prompt">$</span> developer-ide --version', 'system');
+            termLog('Developer IDE v1.0.0', 'info');
+            termLog('<span class="term-prompt">$</span> echo "Ready to code!"', 'system');
+            termLog('Ready to code!', 'success');
+        }
+    } else {
+        panel.classList.remove('active');
+    }
+}
+
+// ============================================================
+// PANEL MANAGEMENT
+// ============================================================
+
+function togglePanel(panelId) {
+    const allPanels = document.querySelectorAll('.panel');
+    const allIcons = document.querySelectorAll('.sidebar-icon[data-panel]');
+    const targetPanel = document.getElementById('panel-' + panelId);
+    const targetIcon = document.querySelector(`.sidebar-icon[data-panel="${panelId}"]`);
+
+    const wasActive = targetPanel.classList.contains('active');
+
+    allPanels.forEach(p => p.classList.remove('active'));
+    allIcons.forEach(i => i.classList.remove('active'));
+
+    if (!wasActive) {
+        targetPanel.classList.add('active');
+        targetIcon.classList.add('active');
+        GameState.activePanel = panelId;
+        renderPanel(panelId);
+    } else {
+        GameState.activePanel = null;
+    }
+}
+
+function renderPanel(panelId) {
+    switch (panelId) {
+        case 'clients': renderClients(); break;
+        case 'shop': renderShop(); break;
+        case 'languages': renderLanguages(); break;
+        case 'agents': renderAgents(); break;
+        case 'themes': renderThemes(); break;
+        case 'stats': renderStats(); break;
+    }
+}
+
+// ============================================================
+// CLIENT GENERATION
+// ============================================================
+
+function generateClient() {
+    const availableLangs = GameState.ownedLanguages;
+    const lang = randomChoice(availableLangs);
+    const langData = LANGUAGES.find(l => l.id === lang);
+    const projectNames = PROJECT_NAMES[lang] || PROJECT_NAMES.javascript;
+
+    const difficulty = Math.min(1 + Math.floor(GameState.level / 3), 10);
+    const baseDiff = randomInt(Math.max(1, difficulty - 2), difficulty);
+    const baseLines = 20 + baseDiff * randomInt(10, 25);
+    const baseReward = Math.floor(baseLines * (3 + baseDiff * 2) * (1 + GameState.level * 0.1));
+    const deadline = 30 + baseLines * 2; // seconds
+
+    return {
+        id: Date.now() + Math.random(),
+        clientName: randomChoice(CLIENT_NAMES),
+        avatar: randomChoice(CLIENT_AVATARS),
+        avatarColor: `hsl(${randomInt(0, 360)}, 60%, 40%)`,
+        projectName: randomChoice(projectNames),
+        language: lang,
+        languageIcon: langData.icon,
+        languageName: langData.name,
+        difficulty: baseDiff,
+        totalLines: baseLines,
+        linesWritten: 0,
+        reward: baseReward,
+        deadline: deadline,
+        timeRemaining: deadline,
+        xpReward: Math.floor(baseReward / 5),
+        accepted: false,
+    };
+}
+
+function refreshClients() {
+    // Keep accepted ones, regenerate available
+    const maxClients = 3 + Math.floor(GameState.level / 3);
+    const unaccepted = GameState.availableClients.filter(c => !c.accepted);
+
+    // Remove some old ones
+    while (unaccepted.length > maxClients - 1) {
+        const idx = GameState.availableClients.indexOf(unaccepted.shift());
+        if (idx >= 0) GameState.availableClients.splice(idx, 1);
+    }
+
+    // Add new ones
+    const newCount = maxClients - GameState.availableClients.filter(c => !c.accepted).length;
+    for (let i = 0; i < newCount; i++) {
+        GameState.availableClients.push(generateClient());
+    }
+
+    updateClientBadge();
+    if (GameState.activePanel === 'clients') renderClients();
+}
+
+function updateClientBadge() {
+    const badge = document.getElementById('client-badge');
+    const count = GameState.availableClients.filter(c => !c.accepted).length;
+    if (count > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = count;
+    } else {
+        badge.style.display = 'none';
+    }
+}
+
+function renderClients() {
+    const list = document.getElementById('clients-list');
+    const count = document.getElementById('active-clients-count');
+    const activeCount = GameState.currentProject ? 1 : 0;
+    count.textContent = `${activeCount} active`;
+
+    if (GameState.availableClients.length === 0) {
+        list.innerHTML = `
+            <div style="text-align:center; padding: 2rem; color: var(--text-muted);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📭</div>
+                <div>No clients yet. They'll come soon!</div>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = GameState.availableClients.map(client => {
+        const isActive = GameState.currentProject && GameState.currentProject.id === client.id;
+        const diffStars = '⭐'.repeat(Math.min(client.difficulty, 5));
+        const timePercent = (client.timeRemaining / client.deadline) * 100;
+        const deadlineClass = timePercent > 60 ? 'deadline-safe' : timePercent > 30 ? 'deadline-warn' : 'deadline-danger';
+
+        return `
+            <div class="client-card ${isActive ? 'active-project' : ''}" 
+                 onclick="${client.accepted ? '' : `acceptProject('${client.id}')`}"
+                 style="${client.accepted ? 'opacity: 0.8;' : ''}">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                    <div class="client-avatar" style="background:${client.avatarColor}; color:white; font-size:1rem;">${client.avatar}</div>
+                    <div>
+                        <div class="client-name">${client.clientName}</div>
+                        <div class="project-name">${client.projectName}</div>
+                    </div>
+                </div>
+                <div class="project-lang">${client.languageIcon} ${client.languageName}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="project-reward">${formatMoney(client.reward)}</div>
+                    <div class="project-difficulty">${diffStars}</div>
+                </div>
+                <div class="project-timer">${client.totalLines} lines • ${Math.ceil(client.timeRemaining)}s remaining</div>
+                ${client.accepted ? `
+                    <div class="deadline-bar">
+                        <div class="deadline-fill ${deadlineClass}" style="width:${(client.linesWritten / client.totalLines * 100)}%"></div>
+                    </div>
+                    <div style="font-size:0.6rem; color:var(--text-muted); margin-top:4px;">${client.linesWritten}/${client.totalLines} lines written</div>
+                ` : `
+                    <div style="margin-top:8px; text-align:center; font-size:0.7rem; color:var(--accent-blue); font-weight:600;">
+                        Click to Accept →
+                    </div>
+                `}
+            </div>
+        `;
+    }).join('');
+}
+
+// ============================================================
+// PROJECT MANAGEMENT
+// ============================================================
+
+function acceptProject(clientId) {
+    if (GameState.currentProject) {
+        showToast('Busy!', 'Finish or abandon your current project first.', 'warning');
+        return;
+    }
+
+    const client = GameState.availableClients.find(c => c.id == clientId);
+    if (!client) return;
+
+    client.accepted = true;
+    GameState.currentProject = client;
+
+    // Setup editor
+    showCodeEditor(client);
+
+    showToast('Project Accepted!', `${client.projectName} for ${client.clientName}`, 'success');
+    termLog(`<span class="term-prompt">$</span> git init ${client.projectName.toLowerCase().replace(/\s/g, '-')}`, 'system');
+    termLog(`Initialized project: ${client.projectName}`, 'success');
+    termLog(`Language: ${client.languageName} | Lines: ${client.totalLines}`, 'info');
+
+    updateStatusBar();
+    renderClients();
+}
+
+function showCodeEditor(project) {
+    document.getElementById('welcome-screen').style.display = 'none';
+    const codeView = document.getElementById('active-code-view');
+    codeView.style.display = 'flex';
+
+    document.getElementById('code-action-area').style.display = 'block';
+    document.getElementById('deliver-btn').style.display = 'none';
+
+    // Setup tabs
+    const langData = LANGUAGES.find(l => l.id === project.language);
+    const fileExt = { javascript: '.js', python: '.py', html_css: '.html', typescript: '.ts', java: '.java', csharp: '.cs', rust: '.rs', go: '.go', swift: '.swift', kotlin: '.kt', ruby: '.rb', cpp: '.cpp' };
+    const ext = fileExt[project.language] || '.js';
+    const fileName = project.projectName.toLowerCase().replace(/\s/g, '_') + ext;
+
+    document.getElementById('editor-tabs').innerHTML = `
+        <div class="editor-tab active">
+            <span class="tab-icon">${langData.icon}</span>
+            <span>${fileName}</span>
+        </div>
+    `;
+
+    updateCodeDisplay();
+    updateProgressDisplay();
+}
+
+function updateCodeDisplay() {
+    const project = GameState.currentProject;
+    if (!project) return;
+
+    const template = CODE_TEMPLATES[project.language] || CODE_TEMPLATES.default;
+    const linesToShow = Math.min(project.linesWritten, template.length);
+
+    const lineNums = document.getElementById('line-numbers');
+    const codeContent = document.getElementById('code-content');
+
+    let lineNumsHtml = '';
+    let codeHtml = '';
+
+    for (let i = 0; i < Math.max(linesToShow, 1); i++) {
+        lineNumsHtml += `<div>${i + 1}</div>`;
+        const lineContent = i < template.length ? template[i] : `<span class="syn-comment">// ...</span>`;
+        const isCurrent = i === linesToShow - 1;
+        codeHtml += `<div class="code-line ${isCurrent ? 'current-line' : ''}">${lineContent}${isCurrent ? '<span class="cursor-blink"></span>' : ''}</div>`;
+    }
+
+    // If more lines than template, repeat with slight variations
+    if (linesToShow > template.length) {
+        for (let i = template.length; i < linesToShow; i++) {
+            lineNumsHtml += `<div>${i + 1}</div>`;
+            const templateLine = template[i % template.length];
+            const isCurrent = i === linesToShow - 1;
+            codeHtml += `<div class="code-line ${isCurrent ? 'current-line' : ''}">${templateLine}${isCurrent ? '<span class="cursor-blink"></span>' : ''}</div>`;
+        }
+    }
+
+    lineNums.innerHTML = lineNumsHtml;
+    codeContent.innerHTML = codeHtml;
+
+    // Auto-scroll to bottom
+    codeContent.scrollTop = codeContent.scrollHeight;
+}
+
+function updateProgressDisplay() {
+    const project = GameState.currentProject;
+    if (!project) return;
+
+    const progress = (project.linesWritten / project.totalLines) * 100;
+    document.getElementById('coding-progress-fill').style.width = progress + '%';
+    document.getElementById('progress-text').textContent = Math.floor(progress) + '%';
+    document.getElementById('lines-text').textContent = project.linesWritten;
+    document.getElementById('total-lines-text').textContent = project.totalLines;
+
+    if (progress >= 100) {
+        document.getElementById('deliver-btn').style.display = 'flex';
+        document.getElementById('code-button').classList.add('disabled');
+    }
+}
+
+function writeCode() {
+    const project = GameState.currentProject;
+    if (!project || project.linesWritten >= project.totalLines) return;
+
+    const linesPerClick = Math.ceil(GameState.codingSpeed);
+    project.linesWritten = Math.min(project.linesWritten + linesPerClick, project.totalLines);
+    GameState.totalLinesWritten += linesPerClick;
+
+    updateCodeDisplay();
+    updateProgressDisplay();
+    spawnCodeParticle();
+
+    if (project.linesWritten >= project.totalLines) {
+        termLog('Build compilation complete!', 'success');
+        termLog('<span class="term-prompt">$</span> npm run build', 'system');
+        termLog('✓ Build successful - ready to deliver', 'success');
+        showToast('Build Complete! 🎉', 'Click "Deliver Build" to send to client', 'success');
+    }
+
+    if (GameState.activePanel === 'clients') renderClients();
+    checkAchievements();
+}
+
+function autoCode(lines) {
+    const project = GameState.currentProject;
+    if (!project || project.linesWritten >= project.totalLines) return;
+
+    project.linesWritten = Math.min(project.linesWritten + lines, project.totalLines);
+    GameState.totalLinesWritten += lines;
+
+    updateCodeDisplay();
+    updateProgressDisplay();
+
+    if (project.linesWritten >= project.totalLines) {
+        termLog('Build compilation complete!', 'success');
+        showToast('Build Complete! 🎉', 'Click "Deliver Build" to send to client', 'success');
+    }
+
+    if (GameState.activePanel === 'clients') renderClients();
+}
+
+function deliverProject() {
+    const project = GameState.currentProject;
+    if (!project || project.linesWritten < project.totalLines) return;
+
+    // Calculate bonus for time remaining
+    const timeBonus = Math.max(0, project.timeRemaining / project.deadline);
+    const bonusMoney = Math.floor(project.reward * timeBonus * 0.5);
+    const totalReward = project.reward + bonusMoney;
+    const bonusXP = Math.floor(project.xpReward * timeBonus * 0.3);
+
+    GameState.money += totalReward;
+    GameState.totalEarned += totalReward;
+    GameState.xp += project.xpReward + bonusXP;
+    GameState.reputation += project.difficulty;
+    GameState.projectsCompleted++;
+
+    // Remove from available
+    const idx = GameState.availableClients.findIndex(c => c.id === project.id);
+    if (idx >= 0) GameState.availableClients.splice(idx, 1);
+
+    GameState.currentProject = null;
+
+    // Reset editor
+    document.getElementById('welcome-screen').style.display = 'flex';
+    document.getElementById('active-code-view').style.display = 'none';
+    document.getElementById('code-action-area').style.display = 'none';
+    document.getElementById('editor-tabs').innerHTML = '';
+    document.getElementById('code-button').classList.remove('disabled');
+
+    // Effects
+    showToast('Project Delivered! 💰', `Earned ${formatMoney(totalReward)}${bonusMoney > 0 ? ` (+${formatMoney(bonusMoney)} time bonus!)` : ''}`, 'money');
+    termLog(`<span class="term-prompt">$</span> git push origin main`, 'system');
+    termLog(`✓ Project "${project.projectName}" delivered to ${project.clientName}`, 'success');
+    termLog(`💰 Earned: ${formatMoney(totalReward)}`, 'warning');
+    if (bonusMoney > 0) termLog(`⚡ Time bonus: +${formatMoney(bonusMoney)}`, 'info');
+
+    spawnMoneyParticle(totalReward);
+    checkLevelUp();
+    checkAchievements();
+    updateUI();
+    renderClients();
+}
+
+function abandonProject() {
+    if (!GameState.currentProject) return;
+
+    const project = GameState.currentProject;
+    const idx = GameState.availableClients.findIndex(c => c.id === project.id);
+    if (idx >= 0) GameState.availableClients.splice(idx, 1);
+
+    GameState.currentProject = null;
+    GameState.projectsFailed++;
+    GameState.reputation = Math.max(0, GameState.reputation - 2);
+
+    document.getElementById('welcome-screen').style.display = 'flex';
+    document.getElementById('active-code-view').style.display = 'none';
+    document.getElementById('code-action-area').style.display = 'none';
+    document.getElementById('editor-tabs').innerHTML = '';
+    document.getElementById('code-button').classList.remove('disabled');
+
+    showToast('Project Abandoned', 'Lost 2 reputation points', 'error');
+    termLog(`✗ Project "${project.projectName}" abandoned`, 'error');
+
+    updateUI();
+    renderClients();
+}
+
+// ============================================================
+// SHOP / UPGRADES
+// ============================================================
+
+function renderShop() {
+    document.getElementById('shop-money').textContent = formatMoney(GameState.money);
+    const container = document.getElementById('shop-content');
+
+    let html = '<div class="shop-section"><div class="shop-section-title">⌨️ Equipment Upgrades</div>';
+
+    UPGRADES.forEach(upgrade => {
+        const owned = GameState.ownedUpgrades.includes(upgrade.id);
+        const locked = GameState.level < upgrade.unlockLevel;
+        const affordable = GameState.money >= upgrade.price;
+
+        html += `
+            <div class="shop-item ${owned ? 'owned' : ''} ${locked ? 'locked' : ''}" 
+                 onclick="${!owned && !locked ? `buyUpgrade('${upgrade.id}')` : ''}">
+                <div class="item-icon">${upgrade.icon}</div>
+                <div class="item-info">
+                    <div class="item-name">${upgrade.name}</div>
+                    <div class="item-desc">${upgrade.desc}${locked ? ` (Unlock at Lvl ${upgrade.unlockLevel})` : ''}</div>
+                </div>
+                <div class="item-price ${affordable && !owned ? 'affordable' : ''}">${owned ? 'Owned' : formatMoney(upgrade.price)}</div>
+            </div>
+        `;
+    });
+
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function buyUpgrade(upgradeId) {
+    const upgrade = UPGRADES.find(u => u.id === upgradeId);
+    if (!upgrade || GameState.ownedUpgrades.includes(upgradeId)) return;
+    if (GameState.money < upgrade.price) {
+        showToast('Not Enough Money', `Need ${formatMoney(upgrade.price)}`, 'error');
+        return;
+    }
+    if (GameState.level < upgrade.unlockLevel) return;
+
+    GameState.money -= upgrade.price;
+    GameState.ownedUpgrades.push(upgradeId);
+    recalculateSpeed();
+
+    showToast('Upgrade Purchased!', `${upgrade.name} - ${upgrade.desc}`, 'success');
+    termLog(`✓ Installed: ${upgrade.name}`, 'success');
+
+    updateUI();
+    renderShop();
+    checkAchievements();
+}
+
+// ============================================================
+// LANGUAGES
+// ============================================================
+
+function renderLanguages() {
+    const container = document.getElementById('languages-content');
+    let html = '';
+
+    LANGUAGES.forEach(lang => {
+        const owned = GameState.ownedLanguages.includes(lang.id);
+        const locked = GameState.level < lang.unlockLevel;
+        const affordable = GameState.money >= lang.price;
+
+        html += `
+            <div class="shop-item ${owned ? 'owned' : ''} ${locked ? 'locked' : ''}"
+                 onclick="${!owned && !locked ? `buyLanguage('${lang.id}')` : ''}">
+                <div class="item-icon">${lang.icon}</div>
+                <div class="item-info">
+                    <div class="item-name">${lang.name}</div>
+                    <div class="item-desc">${owned ? 'Unlocked - clients can request this' : locked ? `Unlock at Level ${lang.unlockLevel}` : 'Unlock to receive new project types'}</div>
+                </div>
+                <div class="item-price ${affordable && !owned ? 'affordable' : ''}">${owned ? (lang.price === 0 ? 'Free' : 'Owned') : formatMoney(lang.price)}</div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+function buyLanguage(langId) {
+    const lang = LANGUAGES.find(l => l.id === langId);
+    if (!lang || GameState.ownedLanguages.includes(langId)) return;
+    if (GameState.money < lang.price) {
+        showToast('Not Enough Money', `Need ${formatMoney(lang.price)}`, 'error');
+        return;
+    }
+    if (GameState.level < lang.unlockLevel) return;
+
+    GameState.money -= lang.price;
+    GameState.ownedLanguages.push(langId);
+
+    showToast('Language Unlocked!', `${lang.icon} ${lang.name} - New project types available!`, 'success');
+    termLog(`✓ Installed: ${lang.name} compiler`, 'success');
+    termLog(`New project area unlocked!`, 'info');
+
+    updateUI();
+    renderLanguages();
+    checkAchievements();
+    refreshClients(); // New clients with new language!
+}
+
+// ============================================================
+// AI AGENTS
+// ============================================================
+
+function renderAgents() {
+    const container = document.getElementById('agents-content');
+    let html = `
+        <div class="auto-code-section">
+            <div class="auto-code-header">
+                <div class="auto-code-title">🤖 Active AI Agents</div>
+                <div class="auto-code-rate">${GameState.autoCodePerSecond} lines/sec</div>
+            </div>
+            <div class="auto-code-bots">
+                ${GameState.ownedAgents.length === 0 ? '<span style="font-size:0.7rem; color:var(--text-muted);">No agents yet</span>' : 
+                    GameState.ownedAgents.map(id => {
+                        const agent = AI_AGENTS.find(a => a.id === id);
+                        return `<span class="auto-code-bot" title="${agent.name}">${agent.icon}</span>`;
+                    }).join('')
+                }
+            </div>
+        </div>
+    `;
+
+    AI_AGENTS.forEach(agent => {
+        const owned = GameState.ownedAgents.includes(agent.id);
+        const locked = GameState.level < agent.unlockLevel;
+        const affordable = GameState.money >= agent.price;
+
+        html += `
+            <div class="shop-item ${owned ? 'owned' : ''} ${locked ? 'locked' : ''}"
+                 onclick="${!owned && !locked ? `buyAgent('${agent.id}')` : ''}">
+                <div class="item-icon">${agent.icon}</div>
+                <div class="item-info">
+                    <div class="item-name">${agent.name}</div>
+                    <div class="item-desc">${agent.desc}${locked ? ` (Lvl ${agent.unlockLevel})` : ''}</div>
+                    ${owned ? `<div class="agent-level">${'<div class="level-dot filled"></div>'.repeat(3)}</div>` : ''}
+                </div>
+                <div class="item-price ${affordable && !owned ? 'affordable' : ''}">${owned ? 'Active' : formatMoney(agent.price)}</div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+function buyAgent(agentId) {
+    const agent = AI_AGENTS.find(a => a.id === agentId);
+    if (!agent || GameState.ownedAgents.includes(agentId)) return;
+    if (GameState.money < agent.price) {
+        showToast('Not Enough Money', `Need ${formatMoney(agent.price)}`, 'error');
+        return;
+    }
+    if (GameState.level < agent.unlockLevel) return;
+
+    GameState.money -= agent.price;
+    GameState.ownedAgents.push(agentId);
+    recalculateSpeed();
+
+    showToast('AI Agent Hired!', `${agent.icon} ${agent.name} is now auto-coding for you!`, 'success');
+    termLog(`✓ AI Agent online: ${agent.name}`, 'system');
+
+    updateUI();
+    renderAgents();
+    checkAchievements();
+}
+
+// ============================================================
+// THEMES
+// ============================================================
+
+function renderThemes() {
+    const container = document.getElementById('themes-content');
+    let html = '';
+
+    THEMES.forEach(theme => {
+        const owned = GameState.ownedThemes.includes(theme.id);
+        const isActive = GameState.currentTheme === theme.id;
+        const affordable = GameState.money >= theme.price;
+
+        html += `
+            <div class="shop-item ${owned && isActive ? 'owned' : ''}"
+                 onclick="${owned ? `applyTheme('${theme.id}')` : `buyTheme('${theme.id}')`}">
+                <div class="theme-preview" style="background: linear-gradient(135deg, ${theme.preview[0]}, ${theme.preview[1]}, ${theme.preview[2]});"></div>
+                <div class="item-info">
+                    <div class="item-name">${theme.name} ${isActive ? '(Active)' : ''}</div>
+                    <div class="item-desc">${owned ? 'Click to apply' : 'Purchase to unlock'}</div>
+                </div>
+                <div class="item-price ${affordable && !owned ? 'affordable' : ''}">${owned ? (isActive ? '✅ Active' : 'Apply') : formatMoney(theme.price)}</div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
+function buyTheme(themeId) {
+    const theme = THEMES.find(t => t.id === themeId);
+    if (!theme || GameState.ownedThemes.includes(themeId)) return;
+    if (GameState.money < theme.price) {
+        showToast('Not Enough Money', `Need ${formatMoney(theme.price)}`, 'error');
+        return;
+    }
+
+    GameState.money -= theme.price;
+    GameState.ownedThemes.push(themeId);
+    applyTheme(themeId);
+
+    showToast('Theme Purchased!', `${theme.name} applied!`, 'success');
+    termLog(`✓ Theme installed: ${theme.name}`, 'success');
+
+    updateUI();
+    renderThemes();
+    checkAchievements();
+}
+
+function applyTheme(themeId) {
+    const theme = THEMES.find(t => t.id === themeId);
+    if (!theme || !GameState.ownedThemes.includes(themeId)) return;
+
+    // Remove all theme classes
+    THEMES.forEach(t => {
+        if (t.class) document.body.classList.remove(t.class);
+    });
+
+    if (theme.class) document.body.classList.add(theme.class);
+    GameState.currentTheme = themeId;
+
+    if (GameState.activePanel === 'themes') renderThemes();
+}
+
+// ============================================================
+// STATS
+// ============================================================
+
+function renderStats() {
+    const container = document.getElementById('stats-content');
+
+    const xpPercent = (GameState.xp / GameState.xpToNext) * 100;
+
+    container.innerHTML = `
+        <div class="xp-section">
+            <div class="xp-header">
+                <div class="xp-level">⭐ Level ${GameState.level}</div>
+                <div class="xp-text">${GameState.xp} / ${GameState.xpToNext} XP</div>
+            </div>
+            <div class="xp-bar">
+                <div class="xp-fill" style="width: ${xpPercent}%"></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">${formatMoney(GameState.money)}</div>
+                <div class="stat-label">Current Money</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${formatMoney(GameState.totalEarned)}</div>
+                <div class="stat-label">Total Earned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${GameState.projectsCompleted}</div>
+                <div class="stat-label">Projects Done</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${GameState.projectsFailed}</div>
+                <div class="stat-label">Failed/Abandoned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${GameState.totalLinesWritten.toLocaleString()}</div>
+                <div class="stat-label">Lines Written</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${GameState.reputation}</div>
+                <div class="stat-label">Reputation</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${GameState.codingSpeed.toFixed(1)}x</div>
+                <div class="stat-label">Coding Speed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${GameState.autoCodePerSecond}/s</div>
+                <div class="stat-label">Auto-Code Rate</div>
+            </div>
+        </div>
+
+        <div class="shop-section">
+            <div class="shop-section-title">🏆 Achievements (${GameState.achievements.length}/${ACHIEVEMENTS.length})</div>
+            ${ACHIEVEMENTS.map(ach => {
+                const unlocked = GameState.achievements.includes(ach.id);
+                return `
+                    <div class="shop-item ${unlocked ? 'owned' : 'locked'}" style="cursor:default;">
+                        <div class="item-icon">${unlocked ? ach.icon : '🔒'}</div>
+                        <div class="item-info">
+                            <div class="item-name">${unlocked ? ach.name : '???'}</div>
+                            <div class="item-desc">${ach.desc}</div>
+                        </div>
+                        <div class="item-price">${unlocked ? '✅' : ''}</div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+// ============================================================
+// SPEED CALCULATION
+// ============================================================
+
+function recalculateSpeed() {
+    let speed = 1;
+
+    GameState.ownedUpgrades.forEach(uid => {
+        const upgrade = UPGRADES.find(u => u.id === uid);
+        if (upgrade && upgrade.speedMult) {
+            speed *= upgrade.speedMult;
+        }
+    });
+
+    // Agent speed bonuses
+    GameState.ownedAgents.forEach(aid => {
+        const agent = AI_AGENTS.find(a => a.id === aid);
+        if (agent && agent.speedBonus) {
+            speed *= (1 + agent.speedBonus);
+        }
+    });
+
+    GameState.codingSpeed = speed;
+
+    // Calculate auto-code rate
+    let autoRate = 0;
+    GameState.ownedAgents.forEach(aid => {
+        const agent = AI_AGENTS.find(a => a.id === aid);
+        if (agent) autoRate += agent.autoRate;
+    });
+    GameState.autoCodePerSecond = autoRate;
+
+    document.getElementById('speed-display').textContent = speed.toFixed(1) + 'x';
+    document.getElementById('auto-code-speed').textContent = `Auto: ${autoRate}/s`;
+
+    // Show/hide auto code display
+    const autoDisplay = document.getElementById('auto-code-display');
+    if (autoRate > 0 && GameState.currentProject) {
+        autoDisplay.style.display = 'block';
+        autoDisplay.innerHTML = `
+            <div class="auto-code-section">
+                <div class="auto-code-header">
+                    <div class="auto-code-title">🤖 AI Auto-Coding</div>
+                    <div class="auto-code-rate">${autoRate} lines/sec</div>
+                </div>
+                <div class="auto-code-bots">
+                    ${GameState.ownedAgents.map(id => {
+                        const agent = AI_AGENTS.find(a => a.id === id);
+                        return `<span class="auto-code-bot">${agent.icon}</span>`;
+                    }).join('')}
+                </div>
+            </div>
+        `;
+    } else {
+        autoDisplay.style.display = 'none';
+    }
+}
+
+// ============================================================
+// LEVEL SYSTEM
+// ============================================================
+
+function checkLevelUp() {
+    while (GameState.xp >= GameState.xpToNext) {
+        GameState.xp -= GameState.xpToNext;
+        GameState.level++;
+        GameState.xpToNext = Math.floor(100 * Math.pow(1.5, GameState.level - 1));
+
+        // Show level up
+        const overlay = document.getElementById('level-up-overlay');
+        document.getElementById('level-up-text').textContent = `Level ${GameState.level}!`;
+        document.getElementById('level-up-subtitle').textContent = getRandomLevelTitle();
+        overlay.classList.add('active');
+        setTimeout(() => overlay.classList.remove('active'), 2500);
+
+        termLog(`🎉 LEVEL UP! You are now Level ${GameState.level}!`, 'warning');
+        showToast('Level Up! 🎉', `You reached Level ${GameState.level}!`, 'success');
+    }
+
+    document.getElementById('status-level').textContent = GameState.level;
+}
+
+function getRandomLevelTitle() {
+    const titles = [
+        'Junior Developer', 'Code Apprentice', 'Bug Squasher', 'API Wrangler',
+        'Full Stack Novice', 'Database Warrior', 'Frontend Ninja',
+        'Backend Wizard', 'DevOps Padawan', 'Microservice Master',
+        'Cloud Architect', 'Senior Engineer', 'Tech Lead',
+        'Principal Developer', 'Distinguished Engineer', 'CTO Material',
+        'Code Legend', 'Digital Artisan', '10x Developer', 'Hackathon Hero'
+    ];
+    return titles[Math.min(GameState.level - 1, titles.length - 1)] || 'Legendary Developer';
+}
+
+// ============================================================
+// ACHIEVEMENTS
+// ============================================================
+
+function checkAchievements() {
+    ACHIEVEMENTS.forEach(ach => {
+        if (!GameState.achievements.includes(ach.id) && ach.check()) {
+            GameState.achievements.push(ach.id);
+
+            const popup = document.getElementById('achievement-popup');
+            document.getElementById('ach-icon').textContent = ach.icon;
+            document.getElementById('ach-title').textContent = ach.name;
+            document.getElementById('ach-desc').textContent = ach.desc;
+            popup.classList.add('active');
+            setTimeout(() => popup.classList.remove('active'), 3000);
+
+            showToast('Achievement Unlocked! 🏆', `${ach.icon} ${ach.name}`, 'success');
+            termLog(`🏆 Achievement: ${ach.name} - ${ach.desc}`, 'warning');
+        }
+    });
+}
+
+// ============================================================
+// PARTICLE EFFECTS
+// ============================================================
+
+function spawnMoneyParticle(amount) {
+    const particle = document.createElement('div');
+    particle.className = 'money-particle';
+    particle.textContent = '+' + formatMoney(amount);
+    particle.style.left = (window.innerWidth / 2 + randomInt(-50, 50)) + 'px';
+    particle.style.top = (window.innerHeight / 2) + 'px';
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1500);
+}
+
+function spawnCodeParticle() {
+    const symbols = ['{', '}', '(', ')', ';', '//', '<', '>', '=', '+', '*', '&&', '||', '=>', '[]'];
+    const colors = ['var(--accent-blue)', 'var(--accent-purple)', 'var(--accent-green)', 'var(--accent-yellow)'];
+
+    const particle = document.createElement('div');
+    particle.className = 'code-particle';
+    particle.textContent = randomChoice(symbols);
+    particle.style.color = randomChoice(colors);
+    particle.style.left = (window.innerWidth / 2 + randomInt(-100, 100)) + 'px';
+    particle.style.top = (window.innerHeight / 2 + randomInt(-30, 30)) + 'px';
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1000);
+}
+
+// ============================================================
+// UI UPDATES
+// ============================================================
+
+function updateUI() {
+    document.getElementById('money-value').textContent = formatMoney(GameState.money);
+    document.getElementById('reputation-value').textContent = GameState.reputation;
+    updateStatusBar();
+}
+
+function updateStatusBar() {
+    const indicator = document.getElementById('status-indicator');
+    const statusText = document.getElementById('status-text');
+
+    if (GameState.currentProject) {
+        indicator.className = 'status-indicator status-coding';
+        statusText.textContent = 'Coding...';
+
+        const langData = LANGUAGES.find(l => l.id === GameState.currentProject.language);
+        document.getElementById('current-lang-display').innerHTML = `<span>${langData.icon} ${langData.name}</span>`;
+    } else {
+        indicator.className = 'status-indicator status-idle';
+        statusText.textContent = 'Ready';
+        document.getElementById('current-lang-display').innerHTML = '<span>No project</span>';
+    }
+}
+
+// ============================================================
+// GAME LOOP
+// ============================================================
+
+let lastTick = Date.now();
+
+function gameLoop() {
+    const now = Date.now();
+    const delta = (now - lastTick) / 1000;
+    lastTick = now;
+
+    // Client refresh timer
+    GameState.clientRefreshTimer += delta;
+    if (GameState.clientRefreshTimer >= 15) { // New clients every 15 seconds
+        GameState.clientRefreshTimer = 0;
+        if (GameState.availableClients.filter(c => !c.accepted).length < 5 + Math.floor(GameState.level / 2)) {
+            GameState.availableClients.push(generateClient());
+            updateClientBadge();
+            if (GameState.activePanel === 'clients') renderClients();
+        }
+    }
+
+    // Update deadlines
+    GameState.availableClients.forEach(client => {
+        if (!client.accepted) {
+            client.timeRemaining -= delta;
+            if (client.timeRemaining <= 0) {
+                // Client left
+                const idx = GameState.availableClients.indexOf(client);
+                if (idx >= 0) {
+                    if (GameState.currentProject && GameState.currentProject.id === client.id) {
+                        // Active project deadline expired
+                        GameState.currentProject = null;
+                        GameState.projectsFailed++;
+                        GameState.reputation = Math.max(0, GameState.reputation - 3);
+
+                        document.getElementById('welcome-screen').style.display = 'flex';
+                        document.getElementById('active-code-view').style.display = 'none';
+                        document.getElementById('code-action-area').style.display = 'none';
+                        document.getElementById('editor-tabs').innerHTML = '';
+                        document.getElementById('code-button').classList.remove('disabled');
+
+                        showToast('Deadline Missed! ⏰', `${client.clientName} left. -3 reputation.`, 'error');
+                        termLog(`✗ DEADLINE MISSED: ${client.projectName}`, 'error');
+                        updateUI();
+                    }
+                    GameState.availableClients.splice(idx, 1);
+                    if (GameState.activePanel === 'clients') renderClients();
+                    updateClientBadge();
+                }
+            }
+        }
+    });
+
+    // Handle accepted project deadlines separately
+    if (GameState.currentProject) {
+        GameState.currentProject.timeRemaining -= delta;
+        if (GameState.currentProject.timeRemaining <= 0 && GameState.currentProject.linesWritten < GameState.currentProject.totalLines) {
+            const project = GameState.currentProject;
+            GameState.currentProject = null;
+            GameState.projectsFailed++;
+            GameState.reputation = Math.max(0, GameState.reputation - 3);
+
+            const idx = GameState.availableClients.findIndex(c => c.id === project.id);
+            if (idx >= 0) GameState.availableClients.splice(idx, 1);
+
+            document.getElementById('welcome-screen').style.display = 'flex';
+            document.getElementById('active-code-view').style.display = 'none';
+            document.getElementById('code-action-area').style.display = 'none';
+            document.getElementById('editor-tabs').innerHTML = '';
+            document.getElementById('code-button').classList.remove('disabled');
+
+            showToast('Deadline Missed! ⏰', `${project.clientName} left. -3 reputation.`, 'error');
+            termLog(`✗ DEADLINE MISSED: ${project.projectName}`, 'error');
+            updateUI();
+            if (GameState.activePanel === 'clients') renderClients();
+        }
+    }
+
+    // Auto-code from AI agents
+    if (GameState.autoCodePerSecond > 0 && GameState.currentProject) {
+        const linesToAdd = GameState.autoCodePerSecond * delta;
+        if (linesToAdd >= 0.1) {
+            autoCode(Math.floor(linesToAdd));
+        }
+    }
+
+    // Update clients panel periodically
+    if (GameState.activePanel === 'clients' && Math.random() < delta * 0.5) {
+        renderClients();
+    }
+
+    // Update stats panel
+    if (GameState.activePanel === 'stats') {
+        renderStats();
+    }
+
+    requestAnimationFrame(gameLoop);
+}
+
+// ============================================================
+// SAVE / LOAD
+// ============================================================
+
+function saveGame() {
+    const saveData = { ...GameState };
+    // Don't save DOM-specific stuff
+    delete saveData.terminalLines;
+    localStorage.setItem('developer_game_save', JSON.stringify(saveData));
+    showToast('Game Saved! 💾', 'Progress saved to local storage', 'success');
+    termLog('<span class="term-prompt">$</span> git commit -m "save progress"', 'system');
+    termLog('Progress saved!', 'success');
+}
+
+function loadGame() {
+    const data = localStorage.getItem('developer_game_save');
+    if (data) {
+        try {
+            const saved = JSON.parse(data);
+            Object.assign(GameState, saved);
+            GameState.terminalLines = [];
+
+            // Re-apply theme
+            THEMES.forEach(t => {
+                if (t.class) document.body.classList.remove(t.class);
+            });
+            const theme = THEMES.find(t => t.id === GameState.currentTheme);
+            if (theme && theme.class) document.body.classList.add(theme.class);
+
+            recalculateSpeed();
+            return true;
+        } catch (e) {
+            console.error('Failed to load save:', e);
+        }
+    }
+    return false;
+}
+
+function showMoneyDetails() {
+    showToast('Balance', `Current: ${formatMoney(GameState.money)} | Total Earned: ${formatMoney(GameState.totalEarned)}`, 'info');
+}
+
+function closeModal(event) {
+    if (event && event.target !== document.getElementById('modal-overlay')) return;
+    document.getElementById('modal-overlay').classList.remove('active');
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+
+document.addEventListener('keydown', (e) => {
+    // Space or Enter to write code
+    if ((e.code === 'Space' || e.code === 'Enter') && GameState.currentProject) {
+        e.preventDefault();
+        writeCode();
+    }
+
+    // Number keys for panels
+    if (e.code === 'Digit1') togglePanel('clients');
+    if (e.code === 'Digit2') togglePanel('shop');
+    if (e.code === 'Digit3') togglePanel('languages');
+    if (e.code === 'Digit4') togglePanel('agents');
+    if (e.code === 'Digit5') togglePanel('themes');
+    if (e.code === 'Digit6') togglePanel('stats');
+
+    // Ctrl+S to save
+    if (e.ctrlKey && e.code === 'KeyS') {
+        e.preventDefault();
+        saveGame();
+    }
+
+    // T for terminal
+    if (e.code === 'KeyT' && !e.ctrlKey) {
+        toggleTerminal();
+    }
+});
+
+// Touch support for coding button
+let codeButtonInterval = null;
+const codeButton = document.getElementById('code-button');
+
+codeButton.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    writeCode();
+    codeButtonInterval = setInterval(writeCode, 100);
+});
+
+codeButton.addEventListener('touchend', () => {
+    clearInterval(codeButtonInterval);
+});
+
+codeButton.addEventListener('mousedown', () => {
+    codeButtonInterval = setInterval(writeCode, 100);
+});
+
+document.addEventListener('mouseup', () => {
+    clearInterval(codeButtonInterval);
+});
+
+// ============================================================
+// LOADING SCREEN
+// ============================================================
+
+function startLoading() {
+    const bar = document.getElementById('loading-bar');
+    const text = document.getElementById('loading-text');
+
+    const steps = [
+        { progress: 15, text: 'Loading modules...' },
+        { progress: 30, text: 'Installing dependencies...' },
+        { progress: 45, text: 'Compiling shaders...' },
+        { progress: 60, text: 'Initializing AI agents...' },
+        { progress: 75, text: 'Loading themes...' },
+        { progress: 90, text: 'Starting IDE...' },
+        { progress: 100, text: 'Ready!' },
+    ];
+
+    let i = 0;
+    const interval = setInterval(() => {
+        if (i < steps.length) {
+            bar.style.width = steps[i].progress + '%';
+            text.textContent = steps[i].text;
+            i++;
+        } else {
+            clearInterval(interval);
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.getElementById('game-container').classList.add('active');
+                initGame();
+            }, 500);
+        }
+    }, 400);
+}
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+
+function initGame() {
+    const loaded = loadGame();
+
+    if (loaded) {
+        showToast('Welcome Back! 👋', `Level ${GameState.level} Developer`, 'info');
+        termLog('Session restored from save', 'info');
+    } else {
+        termLog('<span class="term-prompt">$</span> developer-ide --init', 'system');
+        termLog('Welcome to Developer IDE!', 'info');
+        termLog('Start by accepting your first client project.', 'info');
+    }
+
+    // Generate initial clients
+    if (GameState.availableClients.length === 0) {
+        for (let i = 0; i < 3; i++) {
+            GameState.availableClients.push(generateClient());
+        }
+    }
+
+    // If had an active project, restore editor view
+    if (GameState.currentProject) {
+        showCodeEditor(GameState.currentProject);
+    }
+
+    recalculateSpeed();
+    updateUI();
+    updateClientBadge();
+    renderClients();
+
+    // Start game loop
+    requestAnimationFrame(gameLoop);
+
+    // Auto-save every 30 seconds
+    setInterval(() => {
+        const saveData = { ...GameState };
+        delete saveData.terminalLines;
+        localStorage.setItem('developer_game_save', JSON.stringify(saveData));
+    }, 30000);
+}
+
+// Start!
+window.addEventListener('load', startLoading);
+</script>
+</body>
+</html>

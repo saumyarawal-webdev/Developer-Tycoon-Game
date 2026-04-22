@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Developer - The Coding Tycoon</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --bg-primary:#1e1e2e;--bg-secondary:#181825;--bg-tertiary:#313244;
+            --bg-surface:#45475a;--text-primary:#cdd6f4;--text-secondary:#a6adc8;
+            --text-muted:#6c7086;--accent-blue:#89b4fa;--accent-green:#a6e3a1;
+            --accent-red:#f38ba8;--accent-yellow:#f9e2af;--accent-purple:#cba6f7;
+            --accent-pink:#f5c2e7;--accent-teal:#94e2d5;--accent-orange:#fab387;
+            --border-color:#585b70;--gutter-bg:#11111b;--line-number:#6c7086;
+            --cursor-color:#f5e0dc;--selection-bg:rgba(137,180,250,0.2);
+            --scrollbar-bg:#313244;--scrollbar-thumb:#585b70;
+            --tab-active-bg:#1e1e2e;--tab-inactive-bg:#181825;
+            --sidebar-bg:#11111b;--titlebar-bg:#0d0d17;--statusbar-bg:#181825;
+            --keyword:#cba6f7;--string:#a6e3a1;--comment:#6c7086;
+            --function:#89b4fa;--variable:#cdd6f4;--number:#fab387;
+            --type:#f9e2af;--operator:#89dceb
+        }
+        .theme-monokai{
+            --bg-primary:#272822;--bg-secondary:#1e1f1c;--bg-tertiary:#3e3d32;
+            --text-primary:#f8f8f2;--text-secondary:#cfcfc2;--accent-green:#a6e22e;
+            --accent-red:#f92672;--accent-yellow:#e6db74;--accent-purple:#ae81ff;
+            --accent-blue:#66d9ef;--accent-orange:#fd971f;--keyword:#f92672;
+            --string:#e6db74;--comment:#75715e;--function:#a6e22e;--number:#ae81ff;
+            --type:#66d9ef;--gutter-bg:#1e1f1c;--sidebar-bg:#1e1f1c;
+            --titlebar-bg:#1a1b18;--border-color:#3e3d32;--statusbar-bg:#1e1f1c
+        }
+        .theme-github-light{
+            --bg-primary:#ffffff;--bg-secondary:#f6f8fa;--bg-tertiary:#e1e4e8;
+            --bg-surface:#d0d7de;--text-primary:#24292e;--text-secondary:#586069;
+            --text-muted:#6a737d;--accent-blue:#0366d6;--accent-green:#22863a;
+            --accent-red:#cb2431;--accent-yellow:#b08800;--accent-purple:#6f42c1;
+            --accent-orange:#e36209;--keyword:#d73a49;--string:#032f62;
+            --comment:#6a737d;--function:#6f42c1;--number:#005cc5;--type:#e36209;
+            --gutter-bg:#fafbfc;--sidebar-bg:#f6f8fa;--titlebar-bg:#f0f0f0;
+            --border-color:#e1e4e8;--line-number:#959da5;--statusbar-bg:#f6f8fa;
+            --cursor-color:#24292e;--scrollbar-bg:#e1e4e8;--scrollbar-thumb:#959da5
+        }
+        .theme-dracula{
+            --bg-primary:#282a36;--bg-secondary:#21222c;--bg-tertiary:#44475a;
+            --text-primary:#f8f8f2;--text-secondary:#bfbfbf;--accent-blue:#8be9fd;
+            --accent-green:#50fa7b;--accent-red:#ff5555;--accent-yellow:#f1fa8c;
+            --accent-purple:#bd93f9;--accent-pink:#ff79c6;--accent-orange:#ffb86c;
+            --keyword:#ff79c6;--string:#f1fa8c;--comment:#6272a4;--function:#50fa7b;
+            --number:#bd93f9;--type:#8be9fd;--gutter-bg:#21222c;--sidebar-bg:#21222c;
+            --titlebar-bg:#191a21;--border-color:#44475a;--statusbar-bg:#21222c
+        }
+        .theme-nord{
+            --bg-primary:#2e3440;--bg-secondary:#272c36;--bg-tertiary:#3b4252;
+            --text-primary:#d8dee9;--text-secondary:#b5bcc9;--accent-blue:#88c0d0;
+            --accent-green:#a3be8c;--accent-red:#bf616a;--accent-yellow:#ebcb8b;
+            --accent-purple:#b48ead;--accent-orange:#d08770;--keyword:#81a1c1;
+            --string:#a3be8c;--comment:#616e88;--function:#88c0d0;--number:#b48ead;
+            --type:#ebcb8b;--gutter-bg:#272c36;--sidebar-bg:#272c36;
+            --titlebar-bg:#222730;--border-color:#3b4252;--statusbar-bg:#272c36
+        }
+        .theme-solarized{
+            --bg-primary:#002b36;--bg-secondary:#001f27;--bg-tertiary:#073642;
+            --text-primary:#839496;--text-secondary:#657b83;--accent-blue:#268bd2;
+            --accent-green:#859900;--accent-red:#dc322f;--accent-yellow:#b58900;
+            --accent-purple:#6c71c4;--accent-orange:#cb4b16;--accent-teal:#2aa198;
+            --keyword:#859900;--string:#2aa198;--comment:#586e75;--function:#268bd2;
+            --number:#d33682;--type:#b58900;--gutter-bg:#001f27;--sidebar-bg:#001f27;
+            --titlebar-bg:#00151c;--border-color:#073642;--statusbar-bg:#001f27
+        }
+        .theme-synthwave{
+            --bg-primary:#2b213a;--bg-secondary:#231b30;--bg-tertiary:#3d2f52;
+            --text-primary:#e0d0ff;--text-secondary:#b5a0d8;--accent-blue:#36f9f6;
+            --accent-green:#72f1b8;--accent-red:#fe4450;--accent-yellow:#fede5d;
+            --accent-purple:#f97e72;--accent-pink:#ff7edb;--accent-orange:#ff8b39;
+            --keyword:#fede5d;--string:#ff8b39;--comment:#6c5a8a;--function:#36f9f6;
+            --number:#f97e72;--type:#ff7edb;--gutter-bg:#231b30;--sidebar-bg:#231b30;
+            --titlebar-bg:#1a1425;--border-color:#3d2f52;--statusbar-bg:#231b30
+        }
+        body{
+            font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+            background:var(--bg-primary);color:var(--text-primary);
+            overflow:hidden;height:100vh;height:100dvh;width:100vw;
+            transition:background .3s,color .3s
+        }
+        #loading-screen{
+            position:fixed;inset:0;background:#0d0d17;display:flex;
+            flex-direction:column;align-items:center;justify-content:center;
+            z-index:10000;transition:opacity .5s
+        }
+        #loading-screen.hidden{opacity:0;pointer-events:none}
+        .loading-logo{
+            font-size:clamp(2rem,5vw,4rem);font-weight:800;
+            background:linear-gradient(135deg,#89b4fa,#cba6f7,#f5c2e7);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            background-clip:text;margin-bottom:2rem
+        }
+        .loading-bar-container{
+            width:min(300px,80vw);height:4px;background:#313244;
+            border-radius:2px;overflow:hidden
+        }
+        .loading-bar{
+            height:100%;width:0%;background:linear-gradient(90deg,#89b4fa,#cba6f7);
+            border-radius:2px;transition:width .3s
+        }
+        .loading-text{
+            color:#6c7086;margin-top:1rem;font-size:.85rem;
+            font-family:'Consolas','Courier New',monospace
+        }
+        #game-container{display:none;height:100vh;height:100dvh;width:100vw;flex-direction:column}
+        #game-container.active{display:flex}
+        .title-bar{
+            background:var(--titlebar-bg);height:36px;display:flex;align-items:center;
+            padding:0 12px;font-size:.75rem;color:var(--text-muted);
+            border-bottom:1px solid var(--border-color);user-select:none;flex-shrink:0;gap:8px
+        }
+        .window-controls{display:flex;gap:8px;margin-right:8px}
+        .window-dot{width:12px;height:12px;border-radius:50%}
+        .dot-red{background:#f38ba8}.dot-yellow{background:#f9e2af}.dot-green{background:#a6e3a1}
+        .title-text{flex:1;text-align:center;font-size:.8rem}
+        .game-stats-bar{display:flex;align-items:center;gap:12px}
+        .stat-item{display:flex;align-items:center;gap:4px;font-size:.75rem}
+        .game-money{font-weight:700;color:var(--accent-yellow);font-size:.9rem;cursor:pointer}
+        .main-layout{flex:1;display:flex;overflow:hidden;min-height:0}
+        .sidebar{
+            width:48px;background:var(--sidebar-bg);display:flex;flex-direction:column;
+            align-items:center;padding:4px 0;border-right:1px solid var(--border-color);
+            flex-shrink:0;overflow-y:auto
+        }
+        .sidebar::-webkit-scrollbar{width:0}
+        .sidebar-icon{
+            width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+            cursor:pointer;color:var(--text-muted);border-radius:6px;margin:2px 0;
+            transition:all .2s;position:relative;font-size:1.2rem
+        }
+        .sidebar-icon:hover{color:var(--text-primary);background:var(--bg-tertiary)}
+        .sidebar-icon.active{color:var(--text-primary);background:var(--bg-tertiary)}
+        .sidebar-icon.active::before{
+            content:'';position:absolute;left:-4px;top:50%;transform:translateY(-50%);
+            width:3px;height:20px;background:var(--accent-blue);border-radius:2px
+        }
+        .sidebar-icon .badge{
+            position:absolute;top:4px;right:4px;background:var(--accent-red);color:#fff;
+            font-size:.55rem;width:16px;height:16px;border-radius:50%;display:flex;
+            align-items:center;justify-content:center;font-weight:700
+        }
+        .sidebar-spacer{flex:1}
+        .panel{
+            width:280px;background:var(--bg-secondary);border-right:1px solid var(--border-color);
+            display:none;flex-direction:column;overflow:hidden;flex-shrink:0
+        }
+        .panel.active{display:flex}
+        .panel-header{
+            padding:10px 14px;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;
+            color:var(--text-muted);border-bottom:1px solid var(--border-color);
+            display:flex;justify-content:space-between;align-items:center;flex-shrink:0
+        }
+        .panel-content{flex:1;overflow-y:auto;padding:8px}
+        .panel-content::-webkit-scrollbar{width:4px}
+        .panel-content::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+        .panel-content::-webkit-scrollbar-track{background:transparent}
+        .problem-card{
+            background:var(--bg-tertiary);border:1px solid var(--border-color);
+            border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all .2s
+        }
+        .problem-card:hover{border-color:var(--accent-blue);transform:translateY(-1px)}
+        .problem-card.active-project{border-color:var(--accent-green);box-shadow:0 0 12px rgba(166,227,161,.15)}
+        .problem-card .client-name{font-size:.8rem;font-weight:600;color:var(--text-secondary);margin-bottom:2px}
+        .problem-card .project-name{font-size:.85rem;font-weight:700;color:var(--accent-blue);margin-bottom:6px}
+        .difficulty-badge{
+            display:inline-block;font-size:.6rem;padding:2px 8px;
+            border-radius:10px;font-weight:700;margin-bottom:6px
+        }
+        .diff-easy{background:rgba(166,227,161,.2);color:var(--accent-green)}
+        .diff-medium{background:rgba(249,226,175,.2);color:var(--accent-yellow)}
+        .diff-hard{background:rgba(243,139,168,.2);color:var(--accent-red)}
+        .problem-card .project-reward{font-size:.85rem;color:var(--accent-yellow);font-weight:700}
+        .problem-card .problem-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+        .problem-tag{
+            font-size:.6rem;padding:1px 6px;border-radius:4px;
+            background:var(--bg-primary);color:var(--text-muted)
+        }
+        .shop-item{
+            background:var(--bg-tertiary);border:1px solid var(--border-color);
+            border-radius:8px;padding:10px 12px;margin-bottom:6px;cursor:pointer;
+            transition:all .2s;display:flex;align-items:center;gap:10px
+        }
+        .shop-item:hover:not(.owned):not(.locked){border-color:var(--accent-blue);transform:translateY(-1px)}
+        .shop-item.owned{border-color:var(--accent-green);opacity:.7;cursor:default}
+        .shop-item.locked{opacity:.4;cursor:not-allowed}
+        .shop-item .item-icon{font-size:1.4rem;flex-shrink:0}
+        .shop-item .item-info{flex:1;min-width:0}
+        .shop-item .item-name{font-size:.8rem;font-weight:600;color:var(--text-primary)}
+        .shop-item .item-desc{font-size:.65rem;color:var(--text-muted);margin-top:2px}
+        .shop-item .item-price{font-size:.8rem;font-weight:700;color:var(--accent-yellow);white-space:nowrap}
+        .shop-item .item-price.affordable{color:var(--accent-green)}
+        .shop-item.owned .item-price{color:var(--accent-green)}
+        .theme-preview-swatch{
+            width:28px;height:18px;border-radius:3px;flex-shrink:0;
+            border:1px solid var(--border-color)
+        }
+        .editor-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+        .editor-tabs{
+            display:flex;background:var(--bg-secondary);
+            border-bottom:1px solid var(--border-color);overflow-x:auto;flex-shrink:0
+        }
+        .editor-tabs::-webkit-scrollbar{height:0}
+        .editor-tab{
+            padding:6px 16px;font-size:.75rem;color:var(--text-muted);
+            background:var(--tab-inactive-bg);border-right:1px solid var(--border-color);
+            cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:all .15s
+        }
+        .editor-tab:hover{background:var(--bg-tertiary)}
+        .editor-tab.active{background:var(--tab-active-bg);color:var(--text-primary);border-bottom:2px solid var(--accent-blue)}
+        .problem-description{
+            background:var(--bg-secondary);border-bottom:1px solid var(--border-color);
+            padding:12px 16px;flex-shrink:0;max-height:40%;overflow-y:auto
+        }
+        .problem-description::-webkit-scrollbar{width:4px}
+        .problem-description::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+        .problem-description h3{font-size:.95rem;color:var(--accent-blue);margin-bottom:6px}
+        .problem-description .prob-text{font-size:.8rem;line-height:1.6;color:var(--text-secondary);margin-bottom:10px}
+        .problem-description .prob-section-title{font-size:.75rem;font-weight:700;color:var(--accent-purple);margin:10px 0 4px}
+        .problem-description pre{
+            background:var(--bg-primary);padding:8px 12px;border-radius:6px;
+            font-family:'Consolas','Courier New',monospace;font-size:.75rem;
+            line-height:1.5;overflow-x:auto;color:var(--accent-green);
+            border:1px solid var(--border-color);margin-bottom:6px;white-space:pre-wrap
+        }
+        .problem-description .prob-reward{
+            display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;
+            color:var(--accent-yellow);background:rgba(249,226,175,.1);padding:4px 12px;
+            border-radius:6px;margin-top:6px
+        }
+        .code-input-area{flex:1;display:flex;overflow:hidden;min-height:0}
+        .line-numbers-col{
+            background:var(--gutter-bg);padding:10px 0;text-align:right;color:var(--line-number);
+            font-family:'Consolas','Courier New',monospace;font-size:.8rem;line-height:1.6;
+            user-select:none;flex-shrink:0;min-width:40px;overflow:hidden;
+            padding-right:8px;padding-left:8px
+        }
+        #code-textarea{
+            flex:1;background:var(--bg-primary);color:var(--text-primary);border:none;
+            outline:none;resize:none;font-family:'Consolas','Courier New',monospace;
+            font-size:.8rem;line-height:1.6;padding:10px 16px;tab-size:4;-moz-tab-size:4;overflow:auto
+        }
+        #code-textarea::placeholder{color:var(--text-muted)}
+        #code-textarea::-webkit-scrollbar{width:8px}
+        #code-textarea::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:4px}
+        #code-textarea::-webkit-scrollbar-track{background:var(--scrollbar-bg)}
+        #code-textarea::selection{background:var(--selection-bg)}
+        .lang-selector-bar{
+            display:flex;align-items:center;gap:6px;padding:6px 12px;
+            background:var(--bg-secondary);border-bottom:1px solid var(--border-color);
+            flex-shrink:0;flex-wrap:wrap
+        }
+        .lang-selector-bar label{font-size:.7rem;color:var(--text-muted)}
+        #lang-select{
+            background:var(--bg-tertiary);color:var(--text-primary);
+            border:1px solid var(--border-color);border-radius:4px;
+            padding:4px 8px;font-size:.75rem;cursor:pointer;font-family:inherit;outline:none
+        }
+        #lang-select:focus{border-color:var(--accent-blue)}
+        #lang-select option{background:var(--bg-tertiary);color:var(--text-primary)}
+        .submit-bar{
+            display:flex;align-items:center;gap:8px;padding:8px 12px;
+            background:var(--bg-secondary);border-top:1px solid var(--border-color);
+            flex-shrink:0;flex-wrap:wrap
+        }
+        .btn{
+            padding:8px 16px;border-radius:6px;border:1px solid var(--border-color);
+            cursor:pointer;font-size:.8rem;font-weight:600;transition:all .2s;
+            display:inline-flex;align-items:center;gap:6px;font-family:inherit
+        }
+        .btn-primary{background:var(--accent-blue);color:#1e1e2e;border-color:var(--accent-blue)}
+        .btn-primary:hover{filter:brightness(1.1)}
+        .btn-success{background:var(--accent-green);color:#1e1e2e;border-color:var(--accent-green)}
+        .btn-success:hover{filter:brightness(1.1)}
+        .btn-danger{background:var(--accent-red);color:#fff;border-color:var(--accent-red)}
+        .btn-danger:hover{filter:brightness(1.1)}
+        .btn-secondary{background:var(--bg-tertiary);color:var(--text-primary)}
+        .btn-secondary:hover{background:var(--bg-surface)}
+        .btn-ai{background:linear-gradient(135deg,var(--accent-purple),var(--accent-pink));color:#1e1e2e;border-color:var(--accent-purple)}
+        .btn-ai:hover{filter:brightness(1.1)}
+        .btn:disabled{opacity:.5;cursor:not-allowed}
+        .submit-bar .char-count{font-size:.7rem;color:var(--text-muted);margin-left:auto}
+        .welcome-screen{
+            flex:1;display:flex;flex-direction:column;align-items:center;
+            justify-content:center;padding:2rem;text-align:center
+        }
+        .welcome-logo{
+            font-size:clamp(2rem,4vw,3.5rem);font-weight:800;
+            background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple),var(--accent-pink));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+            margin-bottom:1rem
+        }
+        .welcome-subtitle{color:var(--text-muted);font-size:clamp(.8rem,2vw,1rem);margin-bottom:2rem;max-width:500px;line-height:1.6}
+        .welcome-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+        .welcome-action{
+            display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--bg-tertiary);
+            border:1px solid var(--border-color);border-radius:8px;color:var(--text-secondary);
+            cursor:pointer;transition:all .2s;font-size:.85rem
+        }
+        .welcome-action:hover{background:var(--bg-surface);color:var(--text-primary);border-color:var(--accent-blue)}
+        .welcome-tips{
+            margin-top:2rem;padding:16px;background:var(--bg-tertiary);border-radius:8px;
+            border:1px solid var(--border-color);max-width:520px;text-align:left
+        }
+        .welcome-tips h3{color:var(--accent-yellow);font-size:.85rem;margin-bottom:8px}
+        .welcome-tips p{color:var(--text-muted);font-size:.75rem;line-height:1.6}
+        .right-panel{
+            width:280px;background:var(--bg-secondary);border-left:1px solid var(--border-color);
+            display:none;flex-direction:column;flex-shrink:0
+        }
+        .right-panel.active{display:flex}
+        .terminal{
+            flex:1;background:#0d0d17;padding:12px;font-family:'Consolas','Courier New',monospace;
+            font-size:.72rem;line-height:1.6;overflow-y:auto;color:#a6adc8
+        }
+        .terminal::-webkit-scrollbar{width:4px}
+        .terminal::-webkit-scrollbar-thumb{background:#313244;border-radius:3px}
+        .term-prompt{color:var(--accent-green)}.term-success{color:var(--accent-green)}
+        .term-error{color:var(--accent-red)}.term-warning{color:var(--accent-yellow)}
+        .term-info{color:var(--accent-blue)}.term-system{color:var(--accent-purple)}
+        .status-bar{
+            height:24px;background:var(--statusbar-bg);border-top:1px solid var(--border-color);
+            display:flex;align-items:center;padding:0 12px;font-size:.7rem;
+            color:var(--text-muted);flex-shrink:0
+        }
+        .status-left,.status-right{display:flex;align-items:center;gap:12px}
+        .status-left{flex:1}
+        .status-item{display:flex;align-items:center;gap:4px}
+        .status-indicator{width:8px;height:8px;border-radius:50%}
+        .status-coding{background:var(--accent-green);animation:pulse 2s infinite}
+        .status-idle{background:var(--accent-yellow)}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+        .toast-container{
+            position:fixed;top:44px;right:12px;z-index:9000;
+            display:flex;flex-direction:column;gap:8px;pointer-events:none
+        }
+        .toast{
+            pointer-events:auto;background:var(--bg-tertiary);border:1px solid var(--border-color);
+            border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;
+            min-width:220px;max-width:min(380px,90vw);box-shadow:0 8px 24px rgba(0,0,0,.4);
+            animation:slideIn .3s ease;font-size:.8rem
+        }
+        .toast.success{border-left:3px solid var(--accent-green)}
+        .toast.error{border-left:3px solid var(--accent-red)}
+        .toast.info{border-left:3px solid var(--accent-blue)}
+        .toast.warning{border-left:3px solid var(--accent-yellow)}
+        .toast.money{border-left:3px solid var(--accent-yellow)}
+        .toast.removing{animation:slideOut .3s ease forwards}
+        @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+        @keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+        .toast-icon{font-size:1.1rem;flex-shrink:0}
+        .toast-content{flex:1}.toast-title{font-weight:700;margin-bottom:1px}
+        .toast-message{color:var(--text-muted);font-size:.7rem}
+        .achievement-popup{
+            position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+            background:var(--bg-tertiary);border:2px solid var(--accent-yellow);
+            border-radius:16px;padding:2rem;text-align:center;z-index:8000;
+            box-shadow:0 0 40px rgba(249,226,175,.2);animation:achievePop .5s ease;display:none
+        }
+        .achievement-popup.active{display:block}
+        @keyframes achievePop{
+            0%{transform:translate(-50%,-50%) scale(.5);opacity:0}
+            50%{transform:translate(-50%,-50%) scale(1.1)}
+            100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+        }
+        .achievement-popup .ach-icon{font-size:3rem;margin-bottom:.8rem}
+        .achievement-popup .ach-title{font-size:1.1rem;font-weight:800;color:var(--accent-yellow);margin-bottom:.4rem}
+        .achievement-popup .ach-desc{color:var(--text-muted);font-size:.85rem}
+        .level-up-overlay{
+            position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;
+            align-items:center;justify-content:center;z-index:7000;cursor:pointer
+        }
+        .level-up-overlay.active{display:flex}
+        .level-up-content{text-align:center;animation:achievePop .5s ease}
+        .level-up-content .level-icon{font-size:4rem;margin-bottom:1rem}
+        .level-up-content .level-text{
+            font-size:2rem;font-weight:800;
+            background:linear-gradient(135deg,var(--accent-yellow),var(--accent-orange));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+        }
+        .level-up-content .level-subtitle{color:var(--text-muted);margin-top:.5rem}
+        .money-particle{
+            position:fixed;pointer-events:none;font-size:1rem;font-weight:700;
+            color:var(--accent-yellow);z-index:9999;animation:floatUp 1.5s ease-out forwards
+        }
+        @keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(.5)}}
+        .xp-section{padding:8px 12px;background:var(--bg-tertiary);border-radius:8px;margin-bottom:12px}
+        .xp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+        .xp-level{font-size:.8rem;font-weight:700;color:var(--accent-purple)}
+        .xp-text{font-size:.65rem;color:var(--text-muted)}
+        .xp-bar{height:6px;background:var(--bg-primary);border-radius:3px;overflow:hidden}
+        .xp-fill{height:100%;background:linear-gradient(90deg,var(--accent-purple),var(--accent-pink));border-radius:3px;transition:width .5s}
+        .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+        .stat-card{background:var(--bg-tertiary);border-radius:8px;padding:10px;text-align:center}
+        .stat-card .stat-value{font-size:1.2rem;font-weight:800;color:var(--accent-blue)}
+        .stat-card .stat-label{font-size:.65rem;color:var(--text-muted);margin-top:2px}
+        /* AI Agent specific */
+        .agent-card{
+            background:var(--bg-tertiary);border:1px solid var(--border-color);border-radius:10px;
+            padding:12px;margin-bottom:8px;transition:all .2s
+        }
+        .agent-card:hover:not(.owned):not(.locked){border-color:var(--accent-purple);transform:translateY(-1px)}
+        .agent-card.owned{border-color:var(--accent-green)}
+        .agent-card.locked{opacity:.4}
+        .agent-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+        .agent-avatar{
+            width:40px;height:40px;border-radius:10px;display:flex;align-items:center;
+            justify-content:center;font-size:1.5rem;flex-shrink:0
+        }
+        .agent-name{font-size:.85rem;font-weight:700;color:var(--text-primary)}
+        .agent-role{font-size:.65rem;color:var(--accent-purple)}
+        .agent-desc{font-size:.7rem;color:var(--text-muted);margin-bottom:8px;line-height:1.4}
+        .agent-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+        .agent-price{font-size:.8rem;font-weight:700;color:var(--accent-yellow)}
+        .agent-price.affordable{color:var(--accent-green)}
+        .btn-sm{padding:5px 12px;font-size:.7rem;border-radius:5px}
+        .ai-output-box{
+            background:var(--bg-primary);border:1px solid var(--accent-purple);
+            border-radius:8px;padding:12px;margin-top:8px;font-family:'Consolas','Courier New',monospace;
+            font-size:.75rem;line-height:1.5;color:var(--accent-teal);white-space:pre-wrap;
+            max-height:200px;overflow-y:auto;position:relative
+        }
+        .ai-output-box::-webkit-scrollbar{width:4px}
+        .ai-output-box::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+        .ai-output-box .ai-label{
+            font-size:.6rem;color:var(--accent-pink);text-transform:uppercase;
+            letter-spacing:1px;margin-bottom:4px;display:block;
+            font-family:'Segoe UI',system-ui,sans-serif;font-weight:700
+        }
+        .ai-typing{display:inline-block;animation:blink 1s step-end infinite}
+        @keyframes blink{50%{opacity:0}}
+        .copy-btn{
+            position:absolute;top:6px;right:6px;background:var(--bg-tertiary);
+            border:1px solid var(--border-color);color:var(--text-muted);
+            padding:3px 8px;border-radius:4px;font-size:.6rem;cursor:pointer;
+            font-family:inherit;transition:all .15s
+        }
+        .copy-btn:hover{background:var(--bg-surface);color:var(--text-primary)}
+        @media(max-width:900px){
+            .panel{
+                width:100%;position:absolute;left:48px;top:0;bottom:0;z-index:100;
+                max-width:300px;box-shadow:4px 0 20px rgba(0,0,0,.3)
+            }
+            .right-panel{display:none!important}
+            .title-text{display:none}
+            .problem-description{max-height:35%}
+        }
+        @media(max-width:600px){
+            .sidebar{width:42px}
+            .sidebar-icon{width:34px;height:34px;font-size:1rem}
+            .panel{left:42px;max-width:260px}
+            .title-bar{height:32px;padding:0 8px}
+            .game-stats-bar{gap:6px}.stat-item{font-size:.65rem}
+            .editor-tab{padding:4px 10px;font-size:.7rem}
+            .status-bar{font-size:.6rem;padding:0 8px}
+            #code-textarea{font-size:.75rem;padding:8px 10px}
+            .line-numbers-col{font-size:.72rem;min-width:32px;padding-left:4px;padding-right:4px}
+            .problem-description{padding:10px 12px}
+            .problem-description h3{font-size:.85rem}
+            .problem-description .prob-text{font-size:.75rem}
+            .submit-bar{padding:6px 8px;gap:5px}
+            .btn{padding:6px 10px;font-size:.72rem}
+        }
+        @media(max-width:400px){
+            .sidebar{width:38px}
+            .sidebar-icon{width:32px;height:32px;font-size:.9rem}
+            .panel{left:38px;max-width:230px}
+            .window-controls{display:none}
+        }
+        @media(min-width:1200px){
+            .right-panel{width:320px}.panel{width:300px}
+        }
+    </style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <div class="loading-logo">{ Developer }</div>
+    <div class="loading-bar-container"><div class="loading-bar" id="loading-bar"></div></div>
+    <div class="loading-text" id="loading-text">Initializing IDE...</div>
+</div>
+
+<div id="game-container">
+    <div class="title-bar">
+        <div class="window-controls">
+            <div class="window-dot dot-red"></div>
+            <div class="window-dot dot-yellow"></div>
+            <div class="window-dot dot-green"></div>
+        </div>
+        <div class="title-text">Developer IDE — Solve · Earn · Upgrade</div>
+        <div class="game-stats-bar">
+            <div class="stat-item"><span>⭐</span><span id="reputation-value">0</span></div>
+            <div class="stat-item"><span>📊</span><span>Lvl <span id="header-level">1</span></span></div>
+            <div class="stat-item game-money"><span>💰</span><span id="money-value">$0</span></div>
+        </div>
+    </div>
+    <div class="main-layout">
+        <div class="sidebar">
+            <div class="sidebar-icon active" data-panel="problems" onclick="togglePanel('problems')" title="Problems">🧩<div class="badge" id="problem-badge" style="display:none">0</div></div>
+            <div class="sidebar-icon" data-panel="agents" onclick="togglePanel('agents')" title="AI Agents">🤖</div>
+            <div class="sidebar-icon" data-panel="shop" onclick="togglePanel('shop')" title="Shop">🛒</div>
+            <div class="sidebar-icon" data-panel="languages" onclick="togglePanel('languages')" title="Languages">📚</div>
+            <div class="sidebar-icon" data-panel="themes" onclick="togglePanel('themes')" title="Themes">🎨</div>
+            <div class="sidebar-icon" data-panel="stats" onclick="togglePanel('stats')" title="Stats">📊</div>
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-icon" onclick="toggleTerminal()" title="Terminal">⌨️</div>
+            <div class="sidebar-icon" onclick="saveGame()" title="Save">💾</div>
+        </div>
+
+        <div class="panel active" id="panel-problems">
+            <div class="panel-header"><span>Problems</span><span id="active-problems-count">0</span></div>
+            <div class="panel-content" id="problems-list"></div>
+        </div>
+        <div class="panel" id="panel-agents">
+            <div class="panel-header"><span>AI Agents</span><span>💰 <span id="agents-money">$0</span></span></div>
+            <div class="panel-content" id="agents-content"></div>
+        </div>
+        <div class="panel" id="panel-shop">
+            <div class="panel-header"><span>Upgrade Shop</span><span>💰 <span id="shop-money">$0</span></span></div>
+            <div class="panel-content" id="shop-content"></div>
+        </div>
+        <div class="panel" id="panel-languages">
+            <div class="panel-header"><span>Languages</span></div>
+            <div class="panel-content" id="languages-content"></div>
+        </div>
+        <div class="panel" id="panel-themes">
+            <div class="panel-header"><span>IDE Themes</span></div>
+            <div class="panel-content" id="themes-content"></div>
+        </div>
+        <div class="panel" id="panel-stats">
+            <div class="panel-header"><span>Stats</span></div>
+            <div class="panel-content" id="stats-content"></div>
+        </div>
+
+        <div class="editor-area">
+            <div class="editor-tabs" id="editor-tabs"></div>
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-logo">{ Developer }</div>
+                <div class="welcome-subtitle">Solve real programming problems in any language. Earn money, hire AI agents, and upgrade your dev setup!</div>
+                <div class="welcome-actions">
+                    <div class="welcome-action" onclick="togglePanel('problems')"><span>🧩</span><span>View Problems</span></div>
+                    <div class="welcome-action" onclick="togglePanel('agents')"><span>🤖</span><span>AI Agents</span></div>
+                    <div class="welcome-action" onclick="togglePanel('shop')"><span>🛒</span><span>Shop</span></div>
+                </div>
+                <div class="welcome-tips">
+                    <h3>💡 How to Play</h3>
+                    <p>1. Accept a coding problem from 🧩<br>2. Write your solution in <b>any language</b><br>3. Submit — correct logic earns 💰<br>4. Buy 🤖 AI Agents to get code hints!<br>5. Upgrade IDE with themes, languages &amp; gear<br><br><b>You write REAL code — practice your logic!</b></p>
+                </div>
+            </div>
+            <div id="active-problem-view" style="display:none;flex:1;flex-direction:column;overflow:hidden">
+                <div class="problem-description" id="problem-description"></div>
+                <div class="lang-selector-bar">
+                    <label for="lang-select">Language:</label>
+                    <select id="lang-select" onchange="onLangChange()"></select>
+                    <span id="ai-hint-bar" style="margin-left:auto;display:none"></span>
+                </div>
+                <div class="code-input-area">
+                    <div class="line-numbers-col" id="line-numbers-col">1</div>
+                    <textarea id="code-textarea" placeholder="// Write your solution here..." spellcheck="false"></textarea>
+                </div>
+                <div id="ai-output-container" style="display:none;padding:0 12px 4px 12px;background:var(--bg-secondary)"></div>
+                <div class="submit-bar">
+                    <button class="btn btn-success" onclick="submitSolution()">▶ Submit</button>
+                    <button class="btn btn-secondary" onclick="runTests()">🧪 Test</button>
+                    <button class="btn btn-ai btn-sm" id="ask-ai-btn" onclick="askAI()" style="display:none" title="Ask AI for help">🤖 Ask AI</button>
+                    <button class="btn btn-danger btn-sm" onclick="skipProblem()">⏭ Skip</button>
+                    <span class="char-count" id="char-count">0 chars · 1 line</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel" id="right-panel">
+            <div class="panel-header"><span>Terminal / Output</span><span style="cursor:pointer" onclick="toggleTerminal()">✕</span></div>
+            <div class="terminal" id="terminal"></div>
+        </div>
+    </div>
+    <div class="status-bar">
+        <div class="status-left">
+            <div class="status-item"><div class="status-indicator status-idle" id="status-indicator"></div><span id="status-text">Ready</span></div>
+            <div class="status-item" id="current-lang-display"><span>—</span></div>
+        </div>
+        <div class="status-right">
+            <div class="status-item"><span>Lvl <span id="status-level">1</span></span></div>
+            <div class="status-item"><span>Solved: <span id="status-solved">0</span></span></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<div class="achievement-popup" id="achievement-popup">
+    <div class="ach-icon" id="ach-icon">🏆</div>
+    <div class="ach-title" id="ach-title"></div>
+    <div class="ach-desc" id="ach-desc"></div>
+</div>
+<div class="level-up-overlay" id="level-up-overlay" onclick="this.classList.remove('active')">
+    <div class="level-up-content">
+        <div class="level-icon">🎉</div>
+        <div class="level-text" id="level-up-text"></div>
+        <div class="level-subtitle" id="level-up-subtitle"></div>
+    </div>
+</div>
+
+<script>
+// ===== STATE =====
+const GS={
+    money:0,totalEarned:0,reputation:0,level:1,xp:0,xpToNext:100,
+    problemsSolved:0,problemsSkipped:0,totalCharsTyped:0,
+    currentProblemId:null,currentProblemCode:'',selectedLang:'python',
+    ownedLanguages:['python'],
+    ownedThemes:['catppuccin'],currentTheme:'catppuccin',
+    ownedUpgrades:[],ownedAgents:[],achievements:[],
+    availableProblems:[],problemRefreshTimer:0,
+    terminalOpen:false,terminalLines:[],activePanel:'problems'
+};
+
+// ===== PROBLEMS =====
+const PROBLEMS=[
+{id:'sum_two',title:'Sum of Two Numbers',difficulty:'Easy',reward:50,xp:20,tags:['math','basics'],
+description:'Write a function that takes two numbers and returns their sum.',
+examples:[{input:'add(2, 3)',output:'5'},{input:'add(-1, 10)',output:'9'},{input:'add(0, 0)',output:'0'}],
+hint:'Simply return a + b',minLines:2,minChars:15,
+validator:c=>(c.includes('return')||c.includes('print')||c.includes('cout')||c.includes('system.out'))&&c.includes('+')},
+
+{id:'even_odd',title:'Even or Odd',difficulty:'Easy',reward:60,xp:25,tags:['conditionals','basics'],
+description:'Write a function that returns "Even" if number is even, "Odd" otherwise.',
+examples:[{input:'check(4)',output:'"Even"'},{input:'check(7)',output:'"Odd"'},{input:'check(0)',output:'"Even"'}],
+hint:'Use modulo % operator',minLines:2,minChars:20,
+validator:c=>c.includes('%')&&c.includes('2')&&(c.includes('even')||c.includes('"even"')||c.includes("'even'"))},
+
+{id:'max_three',title:'Maximum of Three',difficulty:'Easy',reward:70,xp:30,tags:['conditionals','math'],
+description:'Return the largest of three numbers. Do NOT use built-in max().',
+examples:[{input:'max_three(1,5,3)',output:'5'},{input:'max_three(-2,-8,-1)',output:'-1'}],
+hint:'Compare using if/else',minLines:3,minChars:30,
+validator:c=>(c.includes('if')||c.includes('?'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))&&!c.includes('max(')},
+
+{id:'reverse_string',title:'Reverse a String',difficulty:'Easy',reward:80,xp:35,tags:['strings','basics'],
+description:'Return a string reversed. Implement the logic manually.',
+examples:[{input:'reverse("hello")',output:'"olleh"'},{input:'reverse("a")',output:'"a"'}],
+hint:'Loop from end to beginning, or swap characters.',minLines:3,minChars:30,
+validator:c=>(c.includes('for')||c.includes('while')||c.includes('[::-1]')||c.includes('reverse'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'factorial',title:'Factorial',difficulty:'Easy',reward:90,xp:40,tags:['math','loops','recursion'],
+description:'Calculate n! (n factorial). 0! = 1, 5! = 120.',
+examples:[{input:'factorial(5)',output:'120'},{input:'factorial(0)',output:'1'}],
+hint:'Use a loop or recursion. Base case!',minLines:3,minChars:25,
+validator:c=>(c.includes('for')||c.includes('while')||(c.includes('factorial')&&c.includes('*')))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'count_vowels',title:'Count Vowels',difficulty:'Easy',reward:75,xp:30,tags:['strings','loops'],
+description:'Count vowels (a,e,i,o,u) in a string (case-insensitive).',
+examples:[{input:'count_vowels("hello")',output:'2'},{input:'count_vowels("AEIOU")',output:'5'}],
+hint:'Loop and check each character.',minLines:3,minChars:30,
+validator:c=>(c.includes('for')||c.includes('while'))&&(c.includes('aeiou')||(c.includes("'a'")&&c.includes("'e'")))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'remove_dupes',title:'Remove Duplicates',difficulty:'Easy',reward:85,xp:35,tags:['arrays','basics'],
+description:'Remove duplicates from array, maintain order.',
+examples:[{input:'remove_dupes([1,2,2,3,4,4,5])',output:'[1,2,3,4,5]'}],
+hint:'Use a set to track seen values.',minLines:3,minChars:30,
+validator:c=>(c.includes('for')||c.includes('while')||c.includes('set'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))&&(c.includes('if')||c.includes('set')||c.includes('not in'))},
+
+{id:'palindrome',title:'Palindrome Check',difficulty:'Medium',reward:150,xp:60,tags:['strings','logic'],
+description:'Check if a string is a palindrome (ignore case).',
+examples:[{input:'is_palindrome("racecar")',output:'true'},{input:'is_palindrome("Madam")',output:'true'},{input:'is_palindrome("hello")',output:'false'}],
+hint:'Compare string with its reverse, or use two pointers.',minLines:3,minChars:35,
+validator:c=>{const h=c.includes('==')||c.includes('equals');const l=c.includes('for')||c.includes('while')||c.includes('[::-1]')||c.includes('reverse');return(c.includes('return')||c.includes('print')||c.includes('cout'))&&l}},
+
+{id:'fizzbuzz',title:'FizzBuzz',difficulty:'Medium',reward:130,xp:55,tags:['loops','conditionals'],
+description:'For numbers 1 to n: "FizzBuzz" if div by 15, "Fizz" if div by 3, "Buzz" if div by 5, else the number.',
+examples:[{input:'fizzbuzz(5)',output:'["1","2","Fizz","4","Buzz"]'}],
+hint:'Check divisibility by 15 first, then 3, then 5.',minLines:5,minChars:60,
+validator:c=>c.includes('fizz')&&c.includes('buzz')&&c.includes('%')&&(c.includes('for')||c.includes('while'))&&c.includes('3')&&c.includes('5')},
+
+{id:'fibonacci',title:'Fibonacci Sequence',difficulty:'Medium',reward:160,xp:65,tags:['math','recursion','loops'],
+description:'Return the nth Fibonacci number. F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2).',
+examples:[{input:'fib(0)',output:'0'},{input:'fib(6)',output:'8'},{input:'fib(10)',output:'55'}],
+hint:'Iterative is more efficient than recursive.',minLines:4,minChars:40,
+validator:c=>(c.includes('return')||c.includes('print')||c.includes('cout'))&&(c.includes('for')||c.includes('while')||(c.includes('fib')&&c.includes('+')))},
+
+{id:'two_sum',title:'Two Sum',difficulty:'Medium',reward:200,xp:80,tags:['arrays','hash map'],
+description:'Given array and target, find two numbers that add to target. Return their indices.',
+examples:[{input:'two_sum([2,7,11,15], 9)',output:'[0, 1]'},{input:'two_sum([3,2,4], 6)',output:'[1, 2]'}],
+hint:'Use a hash map/dictionary for seen numbers.',minLines:5,minChars:50,
+validator:c=>(c.includes('for')||c.includes('while'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))&&(c.includes('dict')||c.includes('map')||c.includes('hash')||c.includes('{}')||c.includes('hashmap'))},
+
+{id:'prime_check',title:'Prime Number Check',difficulty:'Medium',reward:140,xp:55,tags:['math','loops'],
+description:'Return true if number is prime, false otherwise. Handle n<2.',
+examples:[{input:'is_prime(7)',output:'true'},{input:'is_prime(4)',output:'false'},{input:'is_prime(1)',output:'false'}],
+hint:'Loop from 2 to sqrt(n).',minLines:4,minChars:40,
+validator:c=>c.includes('%')&&(c.includes('for')||c.includes('while'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'sort_array',title:'Sort an Array (No Built-in)',difficulty:'Medium',reward:180,xp:70,tags:['sorting','arrays'],
+description:'Implement bubble/selection/insertion sort. Do NOT use built-in sort.',
+examples:[{input:'sort([5,3,1,4,2])',output:'[1,2,3,4,5]'}],
+hint:'Bubble sort: repeatedly swap adjacent out-of-order elements.',minLines:6,minChars:60,
+validator:c=>{const no=!c.includes('.sort(')&&!c.includes('arrays.sort')&&!c.includes('sorted(');return no&&(c.includes('for')||c.includes('while'))&&(c.includes('swap')||c.includes('temp')||c.includes(']='))&&(c.includes('return')||c.includes('print')||c.includes('cout'))}},
+
+{id:'anagram',title:'Anagram Checker',difficulty:'Medium',reward:170,xp:65,tags:['strings','hash map'],
+description:'Check if two strings are anagrams (same chars, same frequency, ignore case/spaces).',
+examples:[{input:'is_anagram("listen","silent")',output:'true'},{input:'is_anagram("hello","world")',output:'false'}],
+hint:'Count character frequencies or sort both strings.',minLines:4,minChars:50,
+validator:c=>(c.includes('for')||c.includes('sorted')||c.includes('sort'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))&&(c.includes('==')||c.includes('equals'))},
+
+{id:'power_func',title:'Power Function (No Built-in)',difficulty:'Medium',reward:140,xp:55,tags:['math','recursion'],
+description:'Calculate base^exponent without pow(). Handle negative exponents.',
+examples:[{input:'power(2,10)',output:'1024'},{input:'power(5,0)',output:'1'},{input:'power(2,-2)',output:'0.25'}],
+hint:'Multiply in a loop. Negative exp → 1/result.',minLines:4,minChars:40,
+validator:c=>{const no=!c.includes('math.pow')&&!c.includes('pow(')&&!c.includes('**');return no&&(c.includes('for')||c.includes('while')||c.includes('*'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))}},
+
+{id:'gcd',title:'Greatest Common Divisor',difficulty:'Medium',reward:150,xp:60,tags:['math','recursion'],
+description:'Find GCD of two positive integers using Euclidean algorithm.',
+examples:[{input:'gcd(12,8)',output:'4'},{input:'gcd(54,24)',output:'6'}],
+hint:'gcd(a,b)=gcd(b,a%b), base: gcd(a,0)=a',minLines:3,minChars:30,
+validator:c=>c.includes('%')&&(c.includes('return')||c.includes('print')||c.includes('cout'))&&(c.includes('while')||c.includes('gcd')||c.includes('if'))},
+
+{id:'binary_search',title:'Binary Search',difficulty:'Hard',reward:300,xp:120,tags:['searching','divide-conquer'],
+description:'Implement binary search on sorted array. Return index or -1.',
+examples:[{input:'binary_search([1,3,5,7,9],5)',output:'2'},{input:'binary_search([1,3,5,7,9],4)',output:'-1'}],
+hint:'Two pointers (low,high), mid=(low+high)/2.',minLines:8,minChars:80,
+validator:c=>(c.includes('while')||c.includes('for'))&&(c.includes('mid')||c.includes('middle'))&&(c.includes('low')||c.includes('left')||c.includes('lo')||c.includes('start'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'merge_sorted',title:'Merge Two Sorted Arrays',difficulty:'Hard',reward:350,xp:140,tags:['arrays','two-pointers'],
+description:'Merge two sorted arrays into one sorted array without built-in sort.',
+examples:[{input:'merge([1,3,5],[2,4,6])',output:'[1,2,3,4,5,6]'}],
+hint:'Two pointers, compare and pick smaller each time.',minLines:8,minChars:80,
+validator:c=>(c.includes('while')||c.includes('for'))&&(c.includes('append')||c.includes('push')||c.includes('add')||c.includes('result')||c.includes('merged'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'linked_list',title:'Linked List Implementation',difficulty:'Hard',reward:400,xp:160,tags:['data-structures','oop'],
+description:'Implement singly linked list with append(val), display(), and length().',
+examples:[{input:'ll.append(1); ll.append(2); ll.display()',output:'1 -> 2'}],
+hint:'Node class with value+next. Track head.',minLines:12,minChars:120,
+validator:c=>(c.includes('class')||c.includes('struct'))&&(c.includes('node')||c.includes('listnode'))&&(c.includes('next')||c.includes('->'))&&(c.includes('append')||c.includes('add')||c.includes('insert'))},
+
+{id:'stack_impl',title:'Stack Implementation',difficulty:'Hard',reward:320,xp:130,tags:['data-structures','oop'],
+description:'Implement Stack with push, pop, peek, is_empty. No built-in stacks.',
+examples:[{input:'s.push(1); s.push(2); s.pop()',output:'2'}],
+hint:'Use array internally.',minLines:10,minChars:100,
+validator:c=>(c.includes('class')||c.includes('struct'))&&c.includes('push')&&c.includes('pop')&&(c.includes('peek')||c.includes('top'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+
+{id:'flatten_array',title:'Flatten Nested Array',difficulty:'Hard',reward:350,xp:140,tags:['arrays','recursion'],
+description:'Flatten deeply nested array into single-level. No built-in flatten.',
+examples:[{input:'flatten([1,[2,[3,[4]],5]])',output:'[1,2,3,4,5]'}],
+hint:'Recursion: if element is list, recursively flatten.',minLines:5,minChars:50,
+validator:c=>(c.includes('flatten')||c.includes('isinstance')||c.includes('array.isarray')||c.includes('typeof'))&&(c.includes('for')||c.includes('foreach'))&&(c.includes('return')||c.includes('print')||c.includes('cout'))},
+];
+
+// ===== LANGUAGES =====
+const LANGUAGES=[
+{id:'python',name:'Python',icon:'🐍',price:0,unlockLevel:1,ext:'.py'},
+{id:'javascript',name:'JavaScript',icon:'🟨',price:300,unlockLevel:1,ext:'.js'},
+{id:'c',name:'C',icon:'©️',price:500,unlockLevel:2,ext:'.c'},
+{id:'cpp',name:'C++',icon:'⚡',price:800,unlockLevel:3,ext:'.cpp'},
+{id:'java',name:'Java',icon:'☕',price:600,unlockLevel:2,ext:'.java'},
+{id:'csharp',name:'C#',icon:'🟪',price:1000,unlockLevel:4,ext:'.cs'},
+{id:'typescript',name:'TypeScript',icon:'🔷',price:1200,unlockLevel:5,ext:'.ts'},
+{id:'go',name:'Go',icon:'🐹',price:2000,unlockLevel:6,ext:'.go'},
+{id:'rust',name:'Rust',icon:'🦀',price:3000,unlockLevel:7,ext:'.rs'},
+{id:'ruby',name:'Ruby',icon:'💎',price:1500,unlockLevel:5,ext:'.rb'},
+{id:'swift',name:'Swift',icon:'🍎',price:2500,unlockLevel:7,ext:'.swift'},
+{id:'kotlin',name:'Kotlin',icon:'🟣',price:1800,unlockLevel:6,ext:'.kt'},
+];
+
+// ===== THEMES =====
+const THEMES=[
+{id:'catppuccin',name:'Catppuccin Mocha',cls:'',price:0,prev:['#1e1e2e','#89b4fa','#cba6f7']},
+{id:'monokai',name:'Monokai',cls:'theme-monokai',price:200,prev:['#272822','#a6e22e','#f92672']},
+{id:'dracula',name:'Dracula',cls:'theme-dracula',price:500,prev:['#282a36','#50fa7b','#ff79c6']},
+{id:'github-light',name:'GitHub Light',cls:'theme-github-light',price:800,prev:['#ffffff','#0366d6','#d73a49']},
+{id:'nord',name:'Nord',cls:'theme-nord',price:1000,prev:['#2e3440','#88c0d0','#81a1c1']},
+{id:'solarized',name:'Solarized Dark',cls:'theme-solarized',price:1500,prev:['#002b36','#268bd2','#859900']},
+{id:'synthwave',name:'Synthwave \'84',cls:'theme-synthwave',price:3000,prev:['#2b213a','#36f9f6','#ff7edb']},
+];
+
+// ===== UPGRADES =====
+const UPGRADES=[
+{id:'mech_kb',name:'Mechanical Keyboard',icon:'⌨️',desc:'+50% XP',xpMult:1.5,price:500,unlockLevel:1},
+{id:'ergo_chair',name:'Ergonomic Chair',icon:'🪑',desc:'+25% money',moneyMult:1.25,price:800,unlockLevel:2},
+{id:'coffee',name:'Coffee Machine',icon:'☕',desc:'+20% money',moneyMult:1.2,price:600,unlockLevel:1},
+{id:'dual_mon',name:'Dual Monitors',icon:'🖥️',desc:'+30% XP',xpMult:1.3,price:1500,unlockLevel:3},
+{id:'ssd',name:'NVMe SSD',icon:'💿',desc:'+30% XP',xpMult:1.3,price:2000,unlockLevel:4},
+{id:'ultra_mon',name:'Ultrawide Monitor',icon:'📺',desc:'+50% money',moneyMult:1.5,price:3000,unlockLevel:5},
+{id:'fiber',name:'Fiber Internet',icon:'🌐',desc:'Faster problem refresh',price:1200,unlockLevel:3},
+{id:'standing',name:'Standing Desk',icon:'🪵',desc:'+15% XP',xpMult:1.15,price:1800,unlockLevel:4},
+{id:'ram',name:'64GB RAM',icon:'🧮',desc:'+100% money',moneyMult:2.0,price:5000,unlockLevel:7},
+{id:'server',name:'Home Server',icon:'🖧',desc:'+200% money',moneyMult:3.0,price:15000,unlockLevel:10},
+];
+
+// ===== AI AGENTS =====
+const AI_AGENTS=[
+{id:'intern',name:'AI Intern',icon:'🤖',role:'Junior Assistant',
+desc:'Gives you a basic pseudocode outline of the solution approach. Good for getting started.',
+price:500,unlockLevel:1,quality:'basic',
+generate:(prob,lang)=>{
+    const hints={
+        sum_two:'1. Take two parameters\n2. Add them together\n3. Return the result',
+        even_odd:'1. Take a number\n2. Check if number % 2 == 0\n3. Return "Even" or "Odd"',
+        max_three:'1. Compare a with b\n2. Compare winner with c\n3. Return the largest',
+        reverse_string:'1. Initialize empty result\n2. Loop from end to start\n3. Append each character\n4. Return result',
+        factorial:'1. Handle base case (0 or 1)\n2. Loop from 1 to n\n3. Multiply result each time\n4. Return result',
+        count_vowels:'1. Initialize counter = 0\n2. Loop through each character\n3. If char in "aeiou" increment\n4. Return counter',
+        palindrome:'1. Convert to lowercase\n2. Reverse the string\n3. Compare original with reversed\n4. Return true/false',
+        fizzbuzz:'1. Loop 1 to n\n2. If divisible by 15: "FizzBuzz"\n3. If by 3: "Fizz"\n4. If by 5: "Buzz"\n5. Else: number as string',
+        fibonacci:'1. Handle base cases (0,1)\n2. Use two variables: prev=0, curr=1\n3. Loop, update: prev,curr = curr,prev+curr\n4. Return result',
+    };
+    return hints[prob.id]||`1. Read the problem carefully\n2. Handle edge cases\n3. Implement core logic\n4. Return the result\n\nHint: ${prob.hint}`;
+}},
+{id:'copilot',name:'Code Copilot',icon:'🧠',role:'Mid-Level Coder',
+desc:'Generates a partial code solution with key logic filled in. You complete the rest.',
+price:2000,unlockLevel:3,quality:'partial',
+generate:(prob,lang)=>{
+    const templates={python:{
+        sum_two:'def add(a, b):\n    # Your logic here\n    return a + b',
+        even_odd:'def check(n):\n    if n % 2 == 0:\n        return "Even"\n    else:\n        return "___"  # Fix this',
+        max_three:'def max_three(a, b, c):\n    result = a\n    if b > result:\n        result = b\n    # Add check for c\n    return result',
+        factorial:'def factorial(n):\n    if n <= 1:\n        return 1\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return ___  # Fix this',
+        fibonacci:'def fib(n):\n    if n <= 0: return 0\n    if n == 1: return 1\n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        # Update prev and curr\n        pass\n    return curr',
+        fizzbuzz:'def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append("FizzBuzz")\n        # Add more conditions\n    return result',
+        palindrome:'def is_palindrome(s):\n    s = s.lower()\n    # Compare s with reversed s\n    return s == s[::-1]',
+        two_sum:'def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        # Store current number\n    return []',
+        binary_search:'def binary_search(arr, target):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            # Update high\n            pass\n    return -1',
+    },javascript:{
+        sum_two:'function add(a, b) {\n    return a + b;\n}',
+        even_odd:'function check(n) {\n    return n % 2 === 0 ? "Even" : "___"; // Fix\n}',
+        factorial:'function factorial(n) {\n    if (n <= 1) return 1;\n    let result = 1;\n    for (let i = 2; i <= n; i++) {\n        // Multiply\n    }\n    return result;\n}',
+    },cpp:{
+        sum_two:'#include <iostream>\nusing namespace std;\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    cout << add(2, 3) << endl;\n    return 0;\n}',
+        factorial:'#include <iostream>\nusing namespace std;\n\nint factorial(int n) {\n    if (n <= 1) return 1;\n    int result = 1;\n    for (int i = 2; i <= n; i++) {\n        // multiply result\n    }\n    return result;\n}',
+    },c:{
+        sum_two:'#include <stdio.h>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    printf("%d\\n", add(2, 3));\n    return 0;\n}',
+    },java:{
+        sum_two:'public class Solution {\n    public static int add(int a, int b) {\n        return a + b;\n    }\n    public static void main(String[] args) {\n        System.out.println(add(2, 3));\n    }\n}',
+    }};
+    const langT=templates[lang]||templates.python;
+    return langT[prob.id]||`# ${prob.title}\n# TODO: Implement the solution\n# Hint: ${prob.hint}\n\ndef solve():\n    pass`;
+}},
+{id:'senior',name:'Senior AI Dev',icon:'👨‍💻',role:'Senior Engineer',
+desc:'Generates a complete working solution. Study it to learn, then write your own!',
+price:5000,unlockLevel:5,quality:'full',
+generate:(prob,lang)=>{
+    const sols={python:{
+        sum_two:'def add(a, b):\n    return a + b\n\n# Test\nprint(add(2, 3))    # 5\nprint(add(-1, 10))  # 9',
+        even_odd:'def check(n):\n    if n % 2 == 0:\n        return "Even"\n    else:\n        return "Odd"\n\nprint(check(4))  # Even\nprint(check(7))  # Odd',
+        max_three:'def max_three(a, b, c):\n    result = a\n    if b > result:\n        result = b\n    if c > result:\n        result = c\n    return result\n\nprint(max_three(1, 5, 3))  # 5',
+        reverse_string:'def reverse(s):\n    result = ""\n    for i in range(len(s) - 1, -1, -1):\n        result += s[i]\n    return result\n\nprint(reverse("hello"))  # olleh',
+        factorial:'def factorial(n):\n    if n <= 1:\n        return 1\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n\nprint(factorial(5))  # 120',
+        count_vowels:'def count_vowels(s):\n    count = 0\n    for char in s.lower():\n        if char in "aeiou":\n            count += 1\n    return count\n\nprint(count_vowels("hello"))  # 2',
+        palindrome:'def is_palindrome(s):\n    s = s.lower()\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\n\nprint(is_palindrome("racecar"))  # True',
+        fizzbuzz:'def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append("FizzBuzz")\n        elif i % 3 == 0:\n            result.append("Fizz")\n        elif i % 5 == 0:\n            result.append("Buzz")\n        else:\n            result.append(str(i))\n    return result\n\nprint(fizzbuzz(15))',
+        fibonacci:'def fib(n):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    return curr\n\nprint(fib(10))  # 55',
+        two_sum:'def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n\nprint(two_sum([2,7,11,15], 9))  # [0,1]',
+        prime_check:'def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprint(is_prime(7))  # True',
+        binary_search:'def binary_search(arr, target):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\nprint(binary_search([1,3,5,7,9], 5))  # 2',
+        sort_array:'def sort_arr(arr):\n    n = len(arr)\n    for i in range(n):\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                temp = arr[j]\n                arr[j] = arr[j+1]\n                arr[j+1] = temp\n    return arr\n\nprint(sort_arr([5,3,1,4,2]))',
+        gcd:'def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nprint(gcd(12, 8))  # 4',
+        linked_list:'class Node:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def append(self, val):\n        node = Node(val)\n        if not self.head:\n            self.head = node\n            return\n        curr = self.head\n        while curr.next:\n            curr = curr.next\n        curr.next = node\n\n    def display(self):\n        vals = []\n        curr = self.head\n        while curr:\n            vals.append(str(curr.val))\n            curr = curr.next\n        print(" -> ".join(vals))\n\n    def length(self):\n        count = 0\n        curr = self.head\n        while curr:\n            count += 1\n            curr = curr.next\n        return count',
+        stack_impl:'class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, val):\n        self.items.append(val)\n\n    def pop(self):\n        if self.is_empty():\n            return None\n        return self.items.pop()\n\n    def peek(self):\n        if self.is_empty():\n            return None\n        return self.items[-1]\n\n    def is_empty(self):\n        return len(self.items) == 0',
+        merge_sorted:'def merge(a, b):\n    result = []\n    i, j = 0, 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            result.append(a[i])\n            i += 1\n        else:\n            result.append(b[j])\n            j += 1\n    result.extend(a[i:])\n    result.extend(b[j:])\n    return result\n\nprint(merge([1,3,5],[2,4,6]))',
+        anagram:'def is_anagram(s1, s2):\n    s1 = s1.lower().replace(" ","")\n    s2 = s2.lower().replace(" ","")\n    if len(s1) != len(s2):\n        return False\n    count = {}\n    for c in s1:\n        count[c] = count.get(c, 0) + 1\n    for c in s2:\n        count[c] = count.get(c, 0) - 1\n    return all(v == 0 for v in count.values())',
+        remove_dupes:'def remove_dupes(arr):\n    seen = set()\n    result = []\n    for x in arr:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n\nprint(remove_dupes([1,2,2,3,4,4,5]))',
+        power_func:'def power(base, exp):\n    if exp < 0:\n        return 1.0 / power(base, -exp)\n    result = 1\n    for _ in range(exp):\n        result *= base\n    return result\n\nprint(power(2, 10))  # 1024',
+        flatten_array:'def flatten(arr):\n    result = []\n    for item in arr:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result\n\nprint(flatten([1,[2,[3,[4]],5]]))',
+    }};
+    const langS=sols[lang]||sols.python;
+    return langS[prob.id]||`# ${prob.title} — Full solution\n# Hint: ${prob.hint}\n\ndef solve():\n    # Implement based on problem description\n    pass`;
+}},
+{id:'architect',name:'AI Architect',icon:'🏗️',role:'System Architect',
+desc:'Explains the algorithm step-by-step with time/space complexity analysis. Best for learning.',
+price:8000,unlockLevel:7,quality:'analysis',
+generate:(prob,lang)=>{
+    const analysis={
+        sum_two:'ALGORITHM: Direct Addition\n\nApproach:\n  Simply add two numbers and return.\n\nTime Complexity:  O(1) — constant\nSpace Complexity: O(1) — no extra space\n\nThis is the simplest possible function.\nNo edge cases to handle.',
+        palindrome:'ALGORITHM: Two-Pointer Technique\n\nApproach:\n  1. Convert to lowercase\n  2. Set left=0, right=len-1\n  3. While left < right:\n     - If chars don\'t match → false\n     - Move pointers inward\n  4. If loop completes → true\n\nTime:  O(n) — one pass\nSpace: O(1) — in-place comparison\n\nAlternative: Reverse and compare → O(n) space',
+        two_sum:'ALGORITHM: Hash Map Lookup\n\nApproach:\n  1. Create empty hash map\n  2. For each number:\n     - Calculate complement = target - num\n     - If complement in map → return indices\n     - Store num:index in map\n\nTime:  O(n) — single pass\nSpace: O(n) — hash map storage\n\nBrute force would be O(n²) — two nested loops.\nHash map reduces to O(n)!',
+        binary_search:'ALGORITHM: Binary Search\n\nApproach:\n  1. Set low=0, high=len-1\n  2. While low <= high:\n     - mid = (low+high)/2\n     - If arr[mid] == target → found!\n     - If arr[mid] < target → search right half\n     - Else → search left half\n  3. Not found → return -1\n\nTime:  O(log n) — halving each step\nSpace: O(1) — iterative approach\n\nKey insight: Array MUST be sorted.\nEach iteration eliminates half the search space.',
+        sort_array:'ALGORITHM: Bubble Sort\n\nApproach:\n  1. Loop n times (outer)\n  2. Loop through pairs (inner)\n  3. If adjacent pair out of order → swap\n  4. Largest "bubbles" to end each pass\n\nTime:  O(n²) — nested loops\nSpace: O(1) — in-place swaps\n\nBetter alternatives:\n  - Merge Sort: O(n log n), O(n) space\n  - Quick Sort: O(n log n) average',
+        fibonacci:'ALGORITHM: Iterative Bottom-Up\n\nApproach:\n  1. Base cases: F(0)=0, F(1)=1\n  2. Use two variables: prev=0, curr=1\n  3. Loop from 2 to n:\n     - new = prev + curr\n     - prev = curr\n     - curr = new\n\nTime:  O(n) — single loop\nSpace: O(1) — two variables\n\nRecursive is O(2^n) without memoization!\nAlways prefer iterative for Fibonacci.',
+        linked_list:'DATA STRUCTURE: Singly Linked List\n\nComponents:\n  - Node: { value, next_pointer }\n  - LinkedList: { head_pointer }\n\nAppend: O(n) — traverse to end\n  To make O(1): also track tail pointer\n\nDisplay: O(n) — traverse all nodes\nLength: O(n) — count all nodes\n  To make O(1): maintain count variable\n\nAdvantage over arrays:\n  - O(1) insert at head\n  - Dynamic size\nDisadvantage:\n  - No O(1) random access',
+    };
+    return analysis[prob.id]||`ALGORITHM ANALYSIS: ${prob.title}\n\nDifficulty: ${prob.difficulty}\n\nApproach:\n  ${prob.hint}\n\nKey concepts: ${prob.tags.join(', ')}\n\nThink about:\n  1. What are the edge cases?\n  2. What data structure fits best?\n  3. Can you optimize brute force?`;
+}},
+{id:'quantum',name:'Quantum AI',icon:'⚛️',role:'Legendary Coder',
+desc:'Generates complete solution in ANY of your unlocked languages. The ultimate learning tool.',
+price:20000,unlockLevel:10,quality:'multi-lang',
+generate:(prob,lang)=>{
+    // Reuse senior's python solutions but add multi-lang note
+    const senior=AI_AGENTS.find(a=>a.id==='senior');
+    const code=senior.generate(prob,'python');
+    return `=== Solution in Python ===\n\n${code}\n\n=== How to convert to ${LANGUAGES.find(l=>l.id===lang)?.name||lang} ===\n\n• Replace 'def' with your language's function syntax\n• Replace 'print' with appropriate output\n• Adjust array/list syntax\n• Add type declarations if needed\n• Study the logic, then rewrite in your chosen language!`;
+}},
+];
+
+// ===== ACHIEVEMENTS =====
+const ACHIEVEMENTS=[
+{id:'first_solve',name:'Hello World',icon:'👶',desc:'Solve your first problem',check:()=>GS.problemsSolved>=1},
+{id:'five_solve',name:'Getting Started',icon:'🚀',desc:'Solve 5 problems',check:()=>GS.problemsSolved>=5},
+{id:'ten_solve',name:'Problem Crusher',icon:'⚙️',desc:'Solve 10 problems',check:()=>GS.problemsSolved>=10},
+{id:'twentyfive',name:'Code Warrior',icon:'⚔️',desc:'Solve 25 problems',check:()=>GS.problemsSolved>=25},
+{id:'fifty_solve',name:'Algorithm Master',icon:'🏆',desc:'Solve 50 problems',check:()=>GS.problemsSolved>=50},
+{id:'earn_1k',name:'First Grand',icon:'💰',desc:'Earn $1,000 total',check:()=>GS.totalEarned>=1000},
+{id:'earn_10k',name:'Big Earner',icon:'💎',desc:'Earn $10,000 total',check:()=>GS.totalEarned>=10000},
+{id:'earn_100k',name:'Wealthy Dev',icon:'🤑',desc:'Earn $100,000 total',check:()=>GS.totalEarned>=100000},
+{id:'level5',name:'Junior Dev',icon:'📗',desc:'Reach Level 5',check:()=>GS.level>=5},
+{id:'level10',name:'Senior Dev',icon:'📘',desc:'Reach Level 10',check:()=>GS.level>=10},
+{id:'level20',name:'Tech Lead',icon:'📕',desc:'Reach Level 20',check:()=>GS.level>=20},
+{id:'polyglot',name:'Polyglot',icon:'🌍',desc:'Own 5+ languages',check:()=>GS.ownedLanguages.length>=5},
+{id:'fashionista',name:'Theme Collector',icon:'🎨',desc:'Own 4+ themes',check:()=>GS.ownedThemes.length>=4},
+{id:'chars_5k',name:'Keyboard Warrior',icon:'⌨️',desc:'Type 5,000+ chars',check:()=>GS.totalCharsTyped>=5000},
+{id:'first_agent',name:'AI Friend',icon:'🤖',desc:'Buy your first AI agent',check:()=>GS.ownedAgents.length>=1},
+{id:'all_agents',name:'AI Army',icon:'🦾',desc:'Own all AI agents',check:()=>GS.ownedAgents.length>=AI_AGENTS.length},
+];
+
+// ===== HELPERS =====
+function fmt$(n){if(n>=1e6)return'$'+(n/1e6).toFixed(1)+'M';if(n>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+Math.floor(n)}
+function rndI(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function getProbById(id){return PROBLEMS.find(p=>p.id===id)}
+
+// ===== TOASTS =====
+function toast(title,msg,type='info'){
+    const c=document.getElementById('toast-container');
+    const ic={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️',money:'💰'};
+    const t=document.createElement('div');t.className='toast '+type;
+    t.innerHTML=`<span class="toast-icon">${ic[type]||'ℹ️'}</span><div class="toast-content"><div class="toast-title">${title}</div><div class="toast-message">${msg}</div></div>`;
+    c.appendChild(t);setTimeout(()=>{t.classList.add('removing');setTimeout(()=>t.remove(),300)},3500);
+}
+
+// ===== TERMINAL =====
+function termLog(t,type=''){
+    GS.terminalLines.push({t,type});
+    if(GS.terminalLines.length>300)GS.terminalLines.shift();
+    const el=document.getElementById('terminal');
+    if(el){el.innerHTML=GS.terminalLines.map(l=>`<div class="${l.type?'term-'+l.type:''}">${l.t}</div>`).join('');el.scrollTop=el.scrollHeight}
+}
+function toggleTerminal(){
+    const p=document.getElementById('right-panel');GS.terminalOpen=!GS.terminalOpen;
+    if(GS.terminalOpen){p.classList.add('active');if(!GS.terminalLines.length){termLog('<span class="term-prompt">$</span> developer --version','system');termLog('Developer IDE v3.0','info');termLog('Ready to code!','success')}}
+    else p.classList.remove('active');
+}
+
+// ===== PANELS =====
+function togglePanel(id){
+    const allP=document.querySelectorAll('.panel'),allI=document.querySelectorAll('.sidebar-icon[data-panel]');
+    const tp=document.getElementById('panel-'+id),ti=document.querySelector(`.sidebar-icon[data-panel="${id}"]`);
+    const was=tp.classList.contains('active');
+    allP.forEach(p=>p.classList.remove('active'));allI.forEach(i=>i.classList.remove('active'));
+    if(!was){tp.classList.add('active');ti.classList.add('active');GS.activePanel=id;renderPanel(id)}else GS.activePanel=null;
+}
+function renderPanel(id){
+    ({problems:renderProblems,agents:renderAgents,shop:renderShop,languages:renderLanguages,themes:renderThemes,stats:renderStats})[id]?.();
+}
+
+// ===== PROBLEMS =====
+function getAvailDiffs(){return GS.level<3?['Easy']:GS.level<6?['Easy','Medium']:['Easy','Medium','Hard']}
+function refreshProblems(){
+    const diffs=getAvailDiffs();
+    const pool=PROBLEMS.filter(p=>diffs.includes(p.difficulty));
+    const accepted=GS.availableProblems.filter(p=>p._accepted);
+    let unaccepted=GS.availableProblems.filter(p=>!p._accepted);
+    const maxS=4+Math.floor(GS.level/3);
+    while(unaccepted.length>maxS-1)unaccepted.shift();
+    const current=[...accepted,...unaccepted];
+    const ids=new Set(current.map(p=>p.id));
+    const newP=pool.filter(p=>!ids.has(p.id));
+    const need=maxS-current.filter(p=>!p._accepted).length;
+    for(let i=0;i<need&&newP.length;i++){
+        const idx=rndI(0,newP.length-1);
+        const prob={...newP.splice(idx,1)[0],_accepted:false};
+        prob.reward=Math.floor(prob.reward*(1+GS.level*.15));
+        prob.xp=Math.floor(prob.xp*(1+GS.level*.1));
+        current.push(prob);
+    }
+    GS.availableProblems=current;updateBadge();
+    if(GS.activePanel==='problems')renderProblems();
+}
+function updateBadge(){
+    const b=document.getElementById('problem-badge');
+    const c=GS.availableProblems.filter(p=>!p._accepted).length;
+    b.style.display=c>0?'flex':'none';b.textContent=c;
+}
+function renderProblems(){
+    const list=document.getElementById('problems-list');
+    document.getElementById('active-problems-count').textContent=GS.availableProblems.filter(p=>!p._accepted).length+' available';
+    if(!GS.availableProblems.length){list.innerHTML='<div style="text-align:center;padding:2rem;color:var(--text-muted)"><div style="font-size:2rem;margin-bottom:.5rem">📭</div>No problems yet.</div>';return}
+    list.innerHTML=GS.availableProblems.map(p=>{
+        const isA=GS.currentProblemId===p.id;
+        const dc=p.difficulty==='Easy'?'diff-easy':p.difficulty==='Medium'?'diff-medium':'diff-hard';
+        return`<div class="problem-card ${isA?'active-project':''}" onclick="${p._accepted?'':`acceptProblem('${p.id}')`}">
+            <div class="client-name">🧩 Coding Challenge</div>
+            <div class="project-name">${p.title}</div>
+            <span class="difficulty-badge ${dc}">${p.difficulty}</span>
+            <div class="problem-tags">${p.tags.map(t=>`<span class="problem-tag">${t}</span>`).join('')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                <div class="project-reward">💰 ${fmt$(p.reward)}</div>
+                <div style="font-size:.7rem;color:var(--accent-purple)">+${p.xp} XP</div>
+            </div>
+            ${isA?'<div style="margin-top:6px;text-align:center;font-size:.7rem;color:var(--accent-green);font-weight:700">📝 Working on this</div>'
+                :'<div style="margin-top:6px;text-align:center;font-size:.7rem;color:var(--accent-blue);font-weight:600">Click to Accept →</div>'}
+        </div>`;
+    }).join('');
+}
+
+// ===== ACCEPT PROBLEM =====
+function acceptProblem(id){
+    if(GS.currentProblemId){toast('Busy!','Submit or skip current problem first.','warning');return}
+    const prob=GS.availableProblems.find(p=>p.id===id);
+    if(!prob)return;
+    prob._accepted=true;
+    GS.currentProblemId=id;GS.currentProblemCode='';
+    showProblemEditor(prob);
+    toast('Problem Accepted!',prob.title,'success');
+    termLog(`<span class="term-prompt">$</span> open ${prob.title.toLowerCase().replace(/\s/g,'_')}`,'system');
+    termLog(`Loaded: ${prob.title} [${prob.difficulty}]`,'info');
+    updateStatus();renderProblems();
+}
+function getCurrentProblem(){
+    if(!GS.currentProblemId)return null;
+    let p=GS.availableProblems.find(x=>x.id===GS.currentProblemId);
+    if(!p)p=getProbById(GS.currentProblemId);
+    return p;
+}
+function showProblemEditor(prob){
+    document.getElementById('welcome-screen').style.display='none';
+    document.getElementById('active-problem-view').style.display='flex';
+    document.getElementById('ai-output-container').style.display='none';
+    const sel=document.getElementById('lang-select');
+    sel.innerHTML=GS.ownedLanguages.map(lid=>{const l=LANGUAGES.find(x=>x.id===lid);return`<option value="${lid}" ${lid===GS.selectedLang?'selected':''}>${l.icon} ${l.name}</option>`}).join('');
+    const ld=LANGUAGES.find(l=>l.id===GS.selectedLang);
+    document.getElementById('editor-tabs').innerHTML=`<div class="editor-tab active"><span>${ld.icon}</span><span>${prob.title.toLowerCase().replace(/\s/g,'_')}${ld.ext}</span></div>`;
+    document.getElementById('problem-description').innerHTML=`
+        <h3>${prob.title}</h3>
+        <div style="margin-bottom:8px"><span class="difficulty-badge ${prob.difficulty==='Easy'?'diff-easy':prob.difficulty==='Medium'?'diff-medium':'diff-hard'}">${prob.difficulty}</span></div>
+        <div class="prob-text">${prob.description.replace(/\n/g,'<br>')}</div>
+        <div class="prob-section-title">Examples:</div>
+        ${prob.examples.map(e=>`<pre><b>Input:</b>  ${e.input}\n<b>Output:</b> ${e.output}</pre>`).join('')}
+        ${prob.hint?`<div class="prob-section-title">💡 Hint:</div><div class="prob-text" style="color:var(--accent-teal)">${prob.hint}</div>`:''}
+        <div class="prob-reward">💰 ${fmt$(prob.reward)} · +${prob.xp} XP</div>`;
+    const ta=document.getElementById('code-textarea');
+    ta.value=GS.currentProblemCode||'';
+    if(!ta.value)ta.placeholder=getPlaceholder(GS.selectedLang,prob);
+    ta.focus();updateLineNums();updateCharCount();
+    updateAIButton();
+}
+function getPlaceholder(lang,prob){
+    const n=prob.title.toLowerCase().replace(/\s/g,'_');
+    const p={python:`# ${prob.title}\ndef ${n}():\n    pass\n`,javascript:`// ${prob.title}\nfunction ${n}() {\n  \n}\n`,c:`// ${prob.title}\n#include <stdio.h>\nint main() {\n    \n    return 0;\n}\n`,cpp:`// ${prob.title}\n#include <iostream>\nusing namespace std;\nint main() {\n    \n    return 0;\n}\n`,java:`// ${prob.title}\npublic class Solution {\n    public static void main(String[] args) {\n        \n    }\n}\n`,csharp:`// ${prob.title}\nusing System;\nclass Solution {\n    static void Main() {\n        \n    }\n}\n`};
+    return p[lang]||`// ${prob.title}\n// Write your solution\n`;
+}
+function onLangChange(){
+    GS.selectedLang=document.getElementById('lang-select').value;
+    const prob=getCurrentProblem();if(!prob)return;
+    const ld=LANGUAGES.find(l=>l.id===GS.selectedLang);
+    document.getElementById('editor-tabs').innerHTML=`<div class="editor-tab active"><span>${ld.icon}</span><span>${prob.title.toLowerCase().replace(/\s/g,'_')}${ld.ext}</span></div>`;
+    const ta=document.getElementById('code-textarea');
+    if(!ta.value)ta.placeholder=getPlaceholder(GS.selectedLang,prob);
+    document.getElementById('current-lang-display').innerHTML=`<span>${ld.icon} ${ld.name}</span>`;
+}
+
+// ===== CODE EDITOR =====
+const textarea=document.getElementById('code-textarea');
+textarea.addEventListener('input',()=>{updateLineNums();updateCharCount();GS.currentProblemCode=textarea.value});
+textarea.addEventListener('scroll',()=>{document.getElementById('line-numbers-col').scrollTop=textarea.scrollTop});
+textarea.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=textarea.selectionStart,en=textarea.selectionEnd;
+    textarea.value=textarea.value.substring(0,s)+'    '+textarea.value.substring(en);
+    textarea.selectionStart=textarea.selectionEnd=s+4;updateLineNums();updateCharCount();GS.currentProblemCode=textarea.value}
+});
+function updateLineNums(){
+    const lines=(textarea.value||'').split('\n').length;
+    const col=document.getElementById('line-numbers-col');let h='';
+    for(let i=1;i<=Math.max(lines,1);i++)h+=i+'\n';col.textContent=h;
+}
+function updateCharCount(){
+    const code=textarea.value;
+    document.getElementById('char-count').textContent=`${code.length} chars · ${code.split('\n').length} line${code.split('\n').length!==1?'s':''}`;
+}
+
+// ===== SUBMIT / TEST / SKIP =====
+function submitSolution(){
+    const prob=getCurrentProblem();if(!prob)return;
+    const code=textarea.value.trim();const c=code.toLowerCase();
+    const lines=code.split('\n').filter(l=>l.trim()).length;
+    if(code.length<10){toast('Too Short','Write some code first!','error');termLog('✗ Code too short','error');return}
+    if(lines<prob.minLines){toast('Not Enough Code',`Need ~${prob.minLines}+ lines.`,'error');termLog(`✗ Need ≥${prob.minLines} lines`,'error');return}
+    if(code.length<prob.minChars){toast('Incomplete','Solution seems too short.','error');return}
+    if(!prob.validator(c)){
+        toast('Wrong Approach ❌','Missing key logic. Check hint!','error');
+        termLog('<span class="term-prompt">$</span> run tests','system');termLog('✗ Tests failed — check logic','error');termLog(`Hint: ${prob.hint}`,'warning');return}
+    termLog('<span class="term-prompt">$</span> run tests','system');termLog('Running test cases...','info');
+    prob.examples.forEach((ex,i)=>termLog(`  Test ${i+1}: ${ex.input} → ${ex.output} ✓`,'success'));
+    termLog('All tests passed! ✅','success');
+    let mM=1,xM=1;
+    GS.ownedUpgrades.forEach(uid=>{const u=UPGRADES.find(x=>x.id===uid);if(u?.moneyMult)mM*=u.moneyMult;if(u?.xpMult)xM*=u.xpMult});
+    const eM=Math.floor(prob.reward*mM),eX=Math.floor(prob.xp*xM);
+    GS.money+=eM;GS.totalEarned+=eM;GS.xp+=eX;
+    GS.reputation+=prob.difficulty==='Easy'?1:prob.difficulty==='Medium'?3:5;
+    GS.problemsSolved++;GS.totalCharsTyped+=code.length;
+    const idx=GS.availableProblems.findIndex(p=>p.id===prob.id);if(idx>=0)GS.availableProblems.splice(idx,1);
+    GS.currentProblemId=null;GS.currentProblemCode='';
+    resetEditor();
+    toast('Solved! 💰',`${fmt$(eM)} + ${eX} XP`,'money');termLog(`💰 ${fmt$(eM)} (+${eX} XP)`,'warning');
+    spawnMoney(eM);checkLevelUp();checkAchievements();updateUI();renderProblems();saveGameQuiet();
+}
+function runTests(){
+    const prob=getCurrentProblem();if(!prob)return;
+    const code=textarea.value.trim();if(code.length<10){toast('Write code first!','','warning');return}
+    termLog('<span class="term-prompt">$</span> run tests --dry','system');
+    if(prob.validator(code.toLowerCase())){
+        prob.examples.forEach((ex,i)=>termLog(`  Test ${i+1}: ${ex.input} → ${ex.output} ✓`,'success'));
+        termLog('Checks passed! Submit now. ✅','success');toast('Tests Passed ✅','Ready to submit!','success');
+    }else{termLog('Some checks failed ❌','error');termLog(`Hint: ${prob.hint}`,'warning');toast('Tests Failed ❌','Review hint.','error')}
+    if(!GS.terminalOpen)toggleTerminal();
+}
+function skipProblem(){
+    if(!GS.currentProblemId)return;
+    const prob=getCurrentProblem();
+    const idx=GS.availableProblems.findIndex(p=>p.id===GS.currentProblemId);if(idx>=0)GS.availableProblems.splice(idx,1);
+    GS.currentProblemId=null;GS.currentProblemCode='';GS.problemsSkipped++;GS.reputation=Math.max(0,GS.reputation-1);
+    resetEditor();toast('Skipped','-1 reputation.','warning');
+    termLog(`⏭ Skipped: ${prob?.title||'problem'}`,'warning');updateUI();renderProblems();
+}
+function resetEditor(){
+    document.getElementById('welcome-screen').style.display='flex';
+    document.getElementById('active-problem-view').style.display='none';
+    document.getElementById('editor-tabs').innerHTML='';
+    document.getElementById('ai-output-container').style.display='none';
+    textarea.value='';updateLineNums();updateCharCount();
+}
+
+// ===== AI AGENTS =====
+function renderAgents(){
+    document.getElementById('agents-money').textContent=fmt$(GS.money);
+    const c=document.getElementById('agents-content');
+    let h=`<div style="padding:8px;margin-bottom:8px;background:var(--bg-tertiary);border-radius:8px;border:1px solid var(--border-color)">
+        <div style="font-size:.75rem;font-weight:700;color:var(--accent-purple);margin-bottom:4px">🤖 Your AI Team</div>
+        <div style="font-size:.7rem;color:var(--text-muted)">${GS.ownedAgents.length===0?'No agents yet — hire one to get code help!':
+        GS.ownedAgents.map(id=>{const a=AI_AGENTS.find(x=>x.id===id);return`<span title="${a.name}">${a.icon}</span>`}).join(' ')}</div>
+        ${GS.ownedAgents.length>0?`<div style="font-size:.65rem;color:var(--accent-teal);margin-top:4px">Click "🤖 Ask AI" when solving a problem!</div>`:''}
+    </div>`;
+    AI_AGENTS.forEach(a=>{
+        const owned=GS.ownedAgents.includes(a.id),locked=GS.level<a.unlockLevel,afford=GS.money>=a.price;
+        const bgCol={basic:'rgba(166,227,161,.1)',partial:'rgba(137,180,250,.1)',full:'rgba(249,226,175,.1)',analysis:'rgba(203,166,247,.1)','multi-lang':'rgba(148,226,213,.1)'}[a.quality]||'';
+        h+=`<div class="agent-card ${owned?'owned':''} ${locked?'locked':''}" style="background:${owned?'':bgCol}">
+            <div class="agent-header">
+                <div class="agent-avatar" style="background:var(--bg-primary)">${a.icon}</div>
+                <div><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div>
+            </div>
+            <div class="agent-desc">${a.desc}</div>
+            <div class="agent-actions">
+                ${owned?`<span style="font-size:.75rem;color:var(--accent-green);font-weight:700">✅ Hired</span>`:
+                locked?`<span style="font-size:.7rem;color:var(--text-muted)">🔒 Level ${a.unlockLevel}</span>`:
+                `<button class="btn btn-ai btn-sm" onclick="buyAgent('${a.id}')">Hire</button>`}
+                <span class="agent-price ${afford&&!owned?'affordable':''}" style="margin-left:auto">${owned?'':fmt$(a.price)}</span>
+            </div>
+        </div>`;
+    });
+    c.innerHTML=h;
+}
+function buyAgent(id){
+    const a=AI_AGENTS.find(x=>x.id===id);
+    if(!a||GS.ownedAgents.includes(id))return;
+    if(GS.money<a.price){toast('Not Enough',`Need ${fmt$(a.price)}`,'error');return}
+    if(GS.level<a.unlockLevel)return;
+    GS.money-=a.price;GS.ownedAgents.push(id);
+    toast('Agent Hired!',`${a.icon} ${a.name} is ready!`,'success');
+    termLog(`✓ AI Agent online: ${a.name}`,'system');
+    updateUI();renderAgents();updateAIButton();checkAchievements();saveGameQuiet();
+}
+function updateAIButton(){
+    const btn=document.getElementById('ask-ai-btn');
+    const bar=document.getElementById('ai-hint-bar');
+    if(GS.ownedAgents.length>0&&GS.currentProblemId){
+        btn.style.display='inline-flex';
+        bar.style.display='inline';
+        bar.innerHTML=`<span style="font-size:.65rem;color:var(--accent-purple)">AI: ${GS.ownedAgents.map(id=>AI_AGENTS.find(a=>a.id===id)?.icon||'').join('')}</span>`;
+    }else{btn.style.display='none';bar.style.display='none'}
+}
+function askAI(){
+    if(!GS.ownedAgents.length||!GS.currentProblemId){toast('No AI agents','Buy one from 🤖 panel.','warning');return}
+    const prob=getCurrentProblem();if(!prob)return;
+    // Use best owned agent
+    const agentPriority=['quantum','architect','senior','copilot','intern'];
+    let bestId=GS.ownedAgents[0];
+    for(const aid of agentPriority){if(GS.ownedAgents.includes(aid)){bestId=aid;break}}
+    const agent=AI_AGENTS.find(a=>a.id===bestId);
+    const output=agent.generate(prob,GS.selectedLang);
+    const container=document.getElementById('ai-output-container');
+    container.style.display='block';
+    container.innerHTML=`<div class="ai-output-box">
+        <span class="ai-label">${agent.icon} ${agent.name} — ${agent.role}</span>
+        <button class="copy-btn" onclick="copyAICode()">📋 Copy</button>
+        <div id="ai-output-text"></div>
+    </div>`;
+    // Typing effect
+    const textEl=document.getElementById('ai-output-text');
+    let i=0;
+    textEl.textContent='';
+    const typeInterval=setInterval(()=>{
+        if(i<output.length){textEl.textContent+=output[i];i++;container.querySelector('.ai-output-box').scrollTop=container.querySelector('.ai-output-box').scrollHeight}
+        else clearInterval(typeInterval);
+    },8);
+    termLog(`${agent.icon} ${agent.name} generating response...`,'system');
+    toast('AI Responding',`${agent.name} is helping!`,'info');
+}
+function copyAICode(){
+    const text=document.getElementById('ai-output-text')?.textContent;
+    if(!text)return;
+    // Append to textarea
+    const ta=document.getElementById('code-textarea');
+    if(ta.value)ta.value+='\n\n'+text;else ta.value=text;
+    GS.currentProblemCode=ta.value;
+    updateLineNums();updateCharCount();
+    toast('Code Inserted','AI code added to editor.','success');
+}
+
+// ===== SHOP =====
+function renderShop(){
+    document.getElementById('shop-money').textContent=fmt$(GS.money);
+    const c=document.getElementById('shop-content');
+    let h='<div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:4px 8px;margin-bottom:6px">⌨️ Equipment</div>';
+    UPGRADES.forEach(u=>{
+        const owned=GS.ownedUpgrades.includes(u.id),locked=GS.level<u.unlockLevel,afford=GS.money>=u.price;
+        h+=`<div class="shop-item ${owned?'owned':''} ${locked?'locked':''}" onclick="${!owned&&!locked?`buyUpgrade('${u.id}')`:''}">
+            <div class="item-icon">${u.icon}</div><div class="item-info"><div class="item-name">${u.name}</div>
+            <div class="item-desc">${u.desc}${locked?` (Lvl ${u.unlockLevel})`:''}</div></div>
+            <div class="item-price ${afford&&!owned?'affordable':''}">${owned?'✅ Owned':fmt$(u.price)}</div></div>`;
+    });c.innerHTML=h;
+}
+function buyUpgrade(id){
+    const u=UPGRADES.find(x=>x.id===id);if(!u||GS.ownedUpgrades.includes(id))return;
+    if(GS.money<u.price){toast('Not Enough','Need '+fmt$(u.price),'error');return}
+    if(GS.level<u.unlockLevel)return;
+    GS.money-=u.price;GS.ownedUpgrades.push(id);
+    toast('Purchased!',u.name,'success');termLog(`✓ ${u.name}`,'success');updateUI();renderShop();checkAchievements();saveGameQuiet();
+}
+
+// ===== LANGUAGES =====
+function renderLanguages(){
+    const c=document.getElementById('languages-content');let h='';
+    LANGUAGES.forEach(l=>{
+        const owned=GS.ownedLanguages.includes(l.id),locked=GS.level<l.unlockLevel,afford=GS.money>=l.price;
+        h+=`<div class="shop-item ${owned?'owned':''} ${locked?'locked':''}" onclick="${!owned&&!locked?`buyLang('${l.id}')`:''}">
+            <div class="item-icon">${l.icon}</div><div class="item-info"><div class="item-name">${l.name}</div>
+            <div class="item-desc">${owned?'Unlocked':locked?'Level '+l.unlockLevel:'Unlock to code in '+l.name}</div></div>
+            <div class="item-price ${afford&&!owned?'affordable':''}">${owned?(l.price===0?'Free':'✅'):fmt$(l.price)}</div></div>`;
+    });c.innerHTML=h;
+}
+function buyLang(id){
+    const l=LANGUAGES.find(x=>x.id===id);if(!l||GS.ownedLanguages.includes(id))return;
+    if(GS.money<l.price){toast('Not Enough','Need '+fmt$(l.price),'error');return}
+    if(GS.level<l.unlockLevel)return;
+    GS.money-=l.price;GS.ownedLanguages.push(id);
+    toast('Unlocked!',l.icon+' '+l.name,'success');termLog(`✓ ${l.name} compiler installed`,'success');
+    updateUI();renderLanguages();checkAchievements();saveGameQuiet();
+    if(GS.currentProblemId){const sel=document.getElementById('lang-select');const o=document.createElement('option');o.value=id;o.textContent=l.icon+' '+l.name;sel.appendChild(o)}
+}
+
+// ===== THEMES =====
+function renderThemes(){
+    const c=document.getElementById('themes-content');let h='';
+    THEMES.forEach(t=>{
+        const owned=GS.ownedThemes.includes(t.id),active=GS.currentTheme===t.id,afford=GS.money>=t.price;
+        h+=`<div class="shop-item ${owned&&active?'owned':''}" onclick="${owned?`applyTheme('${t.id}')`:`buyTheme('${t.id}')`}">
+            <div class="theme-preview-swatch" style="background:linear-gradient(135deg,${t.prev[0]},${t.prev[1]},${t.prev[2]})"></div>
+            <div class="item-info"><div class="item-name">${t.name}${active?' (Active)':''}</div>
+            <div class="item-desc">${owned?'Click to apply':'Purchase'}</div></div>
+            <div class="item-price ${afford&&!owned?'affordable':''}">${owned?(active?'✅':'Apply'):fmt$(t.price)}</div></div>`;
+    });c.innerHTML=h;
+}
+function buyTheme(id){
+    const t=THEMES.find(x=>x.id===id);if(!t||GS.ownedThemes.includes(id))return;
+    if(GS.money<t.price){toast('Not Enough','Need '+fmt$(t.price),'error');return}
+    GS.money-=t.price;GS.ownedThemes.push(id);applyTheme(id);
+    toast('Theme!',t.name,'success');updateUI();renderThemes();checkAchievements();saveGameQuiet();
+}
+function applyTheme(id){
+    const t=THEMES.find(x=>x.id===id);if(!t||!GS.ownedThemes.includes(id))return;
+    THEMES.forEach(x=>{if(x.cls)document.body.classList.remove(x.cls)});
+    if(t.cls)document.body.classList.add(t.cls);GS.currentTheme=id;
+    if(GS.activePanel==='themes')renderThemes();
+}
+
+// ===== STATS =====
+function renderStats(){
+    const c=document.getElementById('stats-content');const xpP=(GS.xp/GS.xpToNext)*100;
+    c.innerHTML=`<div class="xp-section"><div class="xp-header"><div class="xp-level">⭐ Level ${GS.level}</div><div class="xp-text">${GS.xp}/${GS.xpToNext} XP</div></div><div class="xp-bar"><div class="xp-fill" style="width:${xpP}%"></div></div></div>
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value">${fmt$(GS.money)}</div><div class="stat-label">Money</div></div>
+        <div class="stat-card"><div class="stat-value">${fmt$(GS.totalEarned)}</div><div class="stat-label">Total Earned</div></div>
+        <div class="stat-card"><div class="stat-value">${GS.problemsSolved}</div><div class="stat-label">Solved</div></div>
+        <div class="stat-card"><div class="stat-value">${GS.problemsSkipped}</div><div class="stat-label">Skipped</div></div>
+        <div class="stat-card"><div class="stat-value">${GS.totalCharsTyped.toLocaleString()}</div><div class="stat-label">Chars Typed</div></div>
+        <div class="stat-card"><div class="stat-value">${GS.reputation}</div><div class="stat-label">Reputation</div></div>
+        <div class="stat-card"><div class="stat-value">${GS.ownedLanguages.length}</div><div class="stat-label">Languages</div></div>
+        <div class="stat-card"><div class="stat-value">${GS.ownedAgents.length}/${AI_AGENTS.length}</div><div class="stat-label">AI Agents</div></div>
+    </div>
+    <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:4px 8px;margin-bottom:6px">🏆 Achievements (${GS.achievements.length}/${ACHIEVEMENTS.length})</div>
+    ${ACHIEVEMENTS.map(a=>{const u=GS.achievements.includes(a.id);return`<div class="shop-item ${u?'owned':'locked'}" style="cursor:default"><div class="item-icon">${u?a.icon:'🔒'}</div><div class="item-info"><div class="item-name">${u?a.name:'???'}</div><div class="item-desc">${a.desc}</div></div><div class="item-price">${u?'✅':''}</div></div>`}).join('')}`;
+}
+
+// ===== LEVEL =====
+function checkLevelUp(){
+    while(GS.xp>=GS.xpToNext){
+        GS.xp-=GS.xpToNext;GS.level++;GS.xpToNext=Math.floor(100*Math.pow(1.5,GS.level-1));
+        const o=document.getElementById('level-up-overlay');
+        document.getElementById('level-up-text').textContent='Level '+GS.level+'!';
+        document.getElementById('level-up-subtitle').textContent=getLevelTitle();
+        o.classList.add('active');setTimeout(()=>o.classList.remove('active'),2500);
+        termLog(`🎉 LEVEL UP! Level ${GS.level}!`,'warning');toast('Level Up! 🎉','Level '+GS.level,'success');
+        if(GS.level===3)toast('New!','Medium problems unlocked!','info');
+        if(GS.level===6)toast('New!','Hard problems unlocked!','info');
+    }
+    document.getElementById('status-level').textContent=GS.level;
+    document.getElementById('header-level').textContent=GS.level;
+}
+function getLevelTitle(){
+    const t=['Beginner','Apprentice','Bug Squasher','Junior Dev','Problem Solver','Mid Dev','Algorithm Fan','Senior Dev','Code Ninja','Architect','Principal','Tech Lead','Distinguished','CTO Material','Legend','10x Dev','Wizard','Code God','Turing Disciple','Open Source Hero'];
+    return t[Math.min(GS.level-1,t.length-1)]||'Legendary Developer';
+}
+
+// ===== ACHIEVEMENTS =====
+function checkAchievements(){
+    ACHIEVEMENTS.forEach(a=>{
+        if(!GS.achievements.includes(a.id)&&a.check()){
+            GS.achievements.push(a.id);
+            const p=document.getElementById('achievement-popup');
+            document.getElementById('ach-icon').textContent=a.icon;
+            document.getElementById('ach-title').textContent=a.name;
+            document.getElementById('ach-desc').textContent=a.desc;
+            p.classList.add('active');setTimeout(()=>p.classList.remove('active'),3000);
+            toast('Achievement! 🏆',a.icon+' '+a.name,'success');
+            termLog(`🏆 ${a.name}`,'warning');
+        }
+    });
+}
+
+// ===== EFFECTS =====
+function spawnMoney(amt){
+    const p=document.createElement('div');p.className='money-particle';p.textContent='+'+fmt$(amt);
+    p.style.left=(window.innerWidth/2+rndI(-50,50))+'px';p.style.top=(window.innerHeight/2)+'px';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1500);
+}
+
+// ===== UI =====
+function updateUI(){
+    document.getElementById('money-value').textContent=fmt$(GS.money);
+    document.getElementById('reputation-value').textContent=GS.reputation;
+    document.getElementById('status-solved').textContent=GS.problemsSolved;
+    updateStatus();
+}
+function updateStatus(){
+    const ind=document.getElementById('status-indicator'),txt=document.getElementById('status-text');
+    if(GS.currentProblemId){
+        ind.className='status-indicator status-coding';
+        const prob=getCurrentProblem();txt.textContent='Coding: '+(prob?.title||'...');
+        const ld=LANGUAGES.find(l=>l.id===GS.selectedLang);
+        document.getElementById('current-lang-display').innerHTML=`<span>${ld?.icon||''} ${ld?.name||''}</span>`;
+    }else{ind.className='status-indicator status-idle';txt.textContent='Ready';
+    document.getElementById('current-lang-display').innerHTML='<span>—</span>'}
+}
+
+// ===== SAVE / LOAD =====
+function getSaveData(){
+    const d={};
+    const keys=['money','totalEarned','reputation','level','xp','xpToNext','problemsSolved','problemsSkipped',
+        'totalCharsTyped','currentProblemId','currentProblemCode','selectedLang','ownedLanguages','ownedThemes',
+        'currentTheme','ownedUpgrades','ownedAgents','achievements','availableProblems','activePanel'];
+    keys.forEach(k=>d[k]=GS[k]);
+    return d;
+}
+function saveGame(){
+    localStorage.setItem('dev_game_v3',JSON.stringify(getSaveData()));
+    toast('Saved! 💾','','success');termLog('<span class="term-prompt">$</span> git commit -m "save"','system');termLog('Saved!','success');
+}
+function saveGameQuiet(){localStorage.setItem('dev_game_v3',JSON.stringify(getSaveData()))}
+function loadGame(){
+    const raw=localStorage.getItem('dev_game_v3');
+    if(!raw)return false;
+    try{
+        const d=JSON.parse(raw);
+        Object.keys(d).forEach(k=>{if(k in GS)GS[k]=d[k]});
+        GS.terminalLines=[];
+        // Re-attach validators to availableProblems
+        GS.availableProblems=GS.availableProblems.map(ap=>{
+            const orig=PROBLEMS.find(p=>p.id===ap.id);
+            if(orig)return{...ap,validator:orig.validator,examples:orig.examples,hint:orig.hint,description:orig.description,minLines:orig.minLines,minChars:orig.minChars,tags:orig.tags};
+            return null;
+        }).filter(Boolean);
+        // Restore theme
+        THEMES.forEach(t=>{if(t.cls)document.body.classList.remove(t.cls)});
+        const th=THEMES.find(t=>t.id===GS.currentTheme);
+        if(th?.cls)document.body.classList.add(th.cls);
+        return true;
+    }catch(e){console.error('Load failed:',e);return false}
+}
+
+// ===== GAME LOOP =====
+let lastTick=Date.now();
+function gameLoop(){
+    const now=Date.now(),dt=(now-lastTick)/1000;lastTick=now;
+    const ri=GS.ownedUpgrades.includes('fiber')?12:20;
+    GS.problemRefreshTimer+=dt;
+    if(GS.problemRefreshTimer>=ri){GS.problemRefreshTimer=0;
+        const mx=4+Math.floor(GS.level/3);
+        if(GS.availableProblems.filter(p=>!p._accepted).length<mx)refreshProblems();
+    }
+    if(GS.activePanel==='stats')renderStats();
+    requestAnimationFrame(gameLoop);
+}
+
+// ===== LOADING =====
+function startLoading(){
+    const bar=document.getElementById('loading-bar'),txt=document.getElementById('loading-text');
+    const steps=[{p:15,t:'Loading problems...'},{p:35,t:'Hiring AI agents...'},{p:55,t:'Configuring IDE...'},{p:75,t:'Loading themes...'},{p:90,t:'Compiling compilers...'},{p:100,t:'Ready!'}];
+    let i=0;const iv=setInterval(()=>{
+        if(i<steps.length){bar.style.width=steps[i].p+'%';txt.textContent=steps[i].t;i++}
+        else{clearInterval(iv);setTimeout(()=>{document.getElementById('loading-screen').classList.add('hidden');document.getElementById('game-container').classList.add('active');initGame()},400)}
+    },350);
+}
+
+// ===== INIT =====
+function initGame(){
+    const loaded=loadGame();
+    if(loaded){
+        toast('Welcome Back! 👋','Level '+GS.level+' Developer','info');
+        termLog('Session restored from save.','info');
+        termLog(`💰 ${fmt$(GS.money)} | Lvl ${GS.level} | ${GS.problemsSolved} solved`,'info');
+    }else{
+        termLog('<span class="term-prompt">$</span> developer --init','system');
+        termLog('Welcome to Developer IDE!','info');
+        termLog('Accept problems, write real code, earn money!','info');
+    }
+    if(!GS.availableProblems.length||GS.availableProblems.filter(p=>!p._accepted).length===0)refreshProblems();
+    // Restore active problem editor
+    if(GS.currentProblemId){
+        const prob=getCurrentProblem();
+        if(prob){showProblemEditor(prob)}
+        else{GS.currentProblemId=null;GS.currentProblemCode=''}
+    }
+    updateUI();updateBadge();renderProblems();updateAIButton();
+    requestAnimationFrame(gameLoop);
+    setInterval(saveGameQuiet,30000);
+}
+
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.code==='KeyS'){e.preventDefault();saveGame()}});
+window.addEventListener('load',startLoading);
+</script>
+</body>
+</html>
